@@ -15,6 +15,7 @@ concurrency:
 jobs:
   repository-baseline:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -24,6 +25,32 @@ jobs:
 
       - name: Exercise startup bootstrap tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Validate parametric CAD source
+        run: python3 scripts/validate_cad.py
+
+      - name: Exercise CAD source regression tests
+        run: python3 -m unittest discover -s tests -p 'test_cad_source.py' -v
+
+      - name: Install OpenSCAD and headless display support
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends openscad xvfb
+          openscad --version
+          xvfb-run --help >/dev/null
+
+      - name: Render assembled, exploded, and orthographic CAD previews
+        run: bash scripts/render_cad.sh /tmp/zhelm-cad-preview
+
+      - name: Upload CAD concept previews for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zhelm-cad-previews-${{ github.sha }}
+          path: /tmp/zhelm-cad-preview/
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Check for common secret file names
         shell: bash

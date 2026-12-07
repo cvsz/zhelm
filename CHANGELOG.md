@@ -1,39 +1,11 @@
 # Changelog
 
-All notable changes to this template are documented here.
-
-The format follows Keep a Changelog conventions; generated projects should adopt an explicit versioning policy appropriate to their product.
-
-## [Unreleased]
-
+## Unreleased
 ### Added
+- ZHelm project identity and full-scale original wearable-prop scope.
+- Product, architecture, design, mechanical/electrical, firmware, companion, safety, threat-model, test, manufacturing, assembly, and maintenance foundations.
+- Initial editable OpenSCAD concept envelope with assembled/exploded 3D and six orthographic SVG preview modes.
+- Reproducible headless CAD renderer, structural validator, regression tests, and CI preview artifact upload.
+- Independent manual-release, motor-isolation, and unoccupied-bench-first safety requirements.
 
-- Safe project identity bootstrap with explicit dry-run/apply and idempotence tests.
-- Generated README/ABOUT templates and startup/profile documentation.
-- CI bootstrap test coverage and fail-closed Makefile placeholders.
-- ZEAZ cross-agent engineering execution framework.
-- Claude Code and OpenCode adapters.
-- Reusable AI guides, playbooks, prompts, skills, component manifests, and plugin-source manifests.
-- ECC OSS CLI install configuration with explicit separation from hosted ECC App evidence.
-- Repository structure and local Markdown-link validator.
-- GitHub administration automation with dry-run, explicit apply, and read-back verification.
-- Repository rollout guidance for applying the baseline safely to existing repositories.
-
-### Changed
-
-- Reorganized reusable AI documentation into `guides/`, `playbooks/`, and `prompts/`.
-- Pinned baseline first-party GitHub Actions to immutable commit SHAs.
-- Expanded CODEOWNERS coverage for repository policy, AI, ECC, skills, components, and plugin manifests.
-- Clarified that release-note configuration is not an artifact-publishing workflow.
-- Documented branch/security administration as an explicit evidence gate rather than a documentation-only checklist.
-
-### Fixed
-
-- Corrected generated README link validation so template links are resolved from their generated root location.
-- Removed stale wording that could imply green CI or configuration files alone establish production readiness.
-
-### Security
-
-- Added fail-closed repository-administration verification.
-- Added protected-branch controls for required reviews/checks, conversation resolution, force-push prevention, and deletion prevention.
-- Added documented verification for Dependabot, private vulnerability reporting, secret scanning/push protection, and least-privilege Actions permissions where supported.
+The CAD source and preview pipeline are implemented and CI-verified. Fit, tolerances, manufacturing geometry, electronics, firmware, companion, physical prototype, and wearable-safety validation are not complete.

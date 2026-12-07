@@ -1,51 +1,56 @@
-# Roadmap
+# ZHelm Roadmap
 
-This template stays language-agnostic while providing production-grade **repository foundations**.
+Checked items mean decisions/documentation or source scaffolding only, not physical prototype completion.
 
-## Foundation
+## M0 — Foundation
+- [x] Full-scale wearable-prop scope
+- [x] Original design direction
+- [x] Motorized faceplate prototype concept (static visual model only)
+- [x] ESP32 + PC/mobile hybrid supervisory topology
+- [x] Safety boundary and invariants documented
+- [x] Requirement traceability and initial risk register
 
-- [x] Repository documentation baseline
-- [x] Security and contribution policies
-- [x] Issue and pull request templates
-- [x] CI and security workflow baseline
-- [x] Dependabot configuration
-- [x] Release guidance and release-note configuration
-- [x] Docker and task-runner placeholders
-- [x] Architecture/development/release documentation structure
-- [x] Immutable SHA pinning for baseline GitHub Actions
-- [x] Repository structure and local Markdown-link validation
-- [x] GitHub administration apply/verify automation
-- [x] Protected-default-branch policy baseline
-- [x] ZEAZ cross-agent execution framework
-- [x] Reusable AI guides/playbooks/prompts
-- [x] Discovery-first skills/component/plugin catalog scaffold
-- [x] Safe rollout guidance for existing repositories
+## M1 — Industrial design
+- [x] Original identity and initial design language
+- [x] Parametric concept envelope and assembled/exploded preview modes\n- [x] Six orthographic SVG preview modes and reproducible renderer source
+- [ ] Front/rear/left/right/top/bottom reviewed orthographic views
+- [ ] Fit, visibility, service-access envelope
+- [ ] Asset originality/provenance review
 
-## Reusable first-project startup
+## M2 — Parametric CAD
+- [x] Select initial concept CAD tool via ADR (OpenSCAD)
+- [x] Initial modular envelope source
+- [ ] Headform-based fit geometry and measured dimensions
+- [ ] Detailed module interfaces, clearances, tolerances, and assembly design
+- [ ] Traceable STEP/STL/3MF engineering exports
 
-- [x] Identity bootstrap with dry-run, explicit apply, and idempotence
-- [x] Safe ownership/security issue-link replacement
-- [x] Optional project profiles and adoption guide
-- [x] Bootstrap tests in baseline CI
-- [x] Repository administration verification helper
-- [ ] Validate production-capable per-stack adapters in generated repositories
-- [ ] Add end-to-end fixture verification for each adopted stack
+## M3 — Passive prototype
+- [ ] Unpowered fit prototype
+- [ ] Manual removal and release without power
+- [ ] Visibility, ventilation, edge, snag, and service review
 
-## Future optional modules
+## M4 — Electronics bench prototype
+- [ ] Electrical architecture, schematic, BOM, qualified review
+- [ ] Protected power, local isolation, sensor/indicator bench tests
+- [ ] Fault-injection and thermal evidence
 
-- [ ] Language-specific starter packs
-- [ ] Infrastructure-as-code starter packs
-- [ ] Kubernetes and Helm starter packs
-- [ ] SBOM/provenance workflows
-- [ ] Release signing and artifact attestation
-- [ ] OpenSSF Scorecard workflow
-- [ ] Container vulnerability scanning
-- [ ] Documentation site starter
-- [ ] Monorepo profile
-- [ ] Service/API profile
-- [ ] Web application profile
-- [ ] Library/SDK profile
-- [ ] Machine-readable skill catalog/version index when real catalog scale justifies it
-- [ ] Benchmark/reference-set framework when there are real scenarios to measure
+## M5 — Firmware
+- [ ] Explicit state machine, fault handling, watchdog
+- [ ] Versioned authenticated bounded local protocol
+- [ ] Unit and hardware-in-loop tests
 
-Generated repositories should adopt only modules appropriate to their stack, threat model, operating environment, and compliance needs.
+## M6 — Companion
+- [ ] Pairing, diagnostics, noncritical configuration
+- [ ] Verify no safety-critical override path
+
+## M7 — Integration and safety
+- [ ] Unoccupied fixture integration and failure-mode tests
+- [ ] Independent mechanical/electrical safety review
+- [ ] Explicit approval before any powered human-worn trial
+
+## M8 — Manufacturing candidate
+- [ ] BOM, fabrication profiles, inspection, assembly, maintenance
+- [ ] Reproducible exports and provenance
+- [ ] Release gates and independent review
+
+Out of scope: certified PPE claims, weapons/hazardous payloads, AI-direct actuation, remote override of local safety.
