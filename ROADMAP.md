@@ -1,28 +1,28 @@
 # ZHelm Roadmap
 
-Checked items mean decisions/documentation only, not physical prototype completion.
+Checked items mean decisions/documentation or source scaffolding only, not physical prototype completion.
 
 ## M0 — Foundation
 - [x] Full-scale wearable-prop scope
 - [x] Original design direction
-- [x] Motorized faceplate prototype concept
+- [x] Motorized faceplate prototype concept (static visual model only)
 - [x] ESP32 + PC/mobile hybrid supervisory topology
 - [x] Safety boundary and invariants documented
-- [ ] Requirement traceability and risk register
+- [x] Requirement traceability and initial risk register
 
 ## M1 — Industrial design
-- [ ] Original identity and design language
-- [ ] Front/rear/left/right/top/bottom orthographic views
-- [ ] Isometric and exploded concept views
+- [x] Original identity and initial design language
+- [x] Parametric concept envelope and assembled/exploded preview modes
+- [ ] Front/rear/left/right/top/bottom reviewed orthographic views
 - [ ] Fit, visibility, service-access envelope
 - [ ] Asset originality/provenance review
 
 ## M2 — Parametric CAD
-- [ ] Select CAD tool via ADR
-- [ ] Master assembly and modular interfaces
-- [ ] Shell, faceplate, visor, inner frame, liner
-- [ ] Clearances, tolerances, assembly sequence
-- [ ] Traceable STEP/STL/3MF exports
+- [x] Select initial concept CAD tool via ADR (OpenSCAD)
+- [x] Initial modular envelope source
+- [ ] Headform-based fit geometry and measured dimensions
+- [ ] Detailed module interfaces, clearances, tolerances, and assembly design
+- [ ] Traceable STEP/STL/3MF engineering exports
 
 ## M3 — Passive prototype
 - [ ] Unpowered fit prototype
