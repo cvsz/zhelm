@@ -15,18 +15,24 @@ fail() {
 [[ -n "$OUTPUT_DIR" && "$OUTPUT_DIR" != "/" ]] || fail "Refusing unsafe output directory."
 command -v openscad >/dev/null 2>&1 || fail "OpenSCAD is required; install it before rendering."
 
+if [[ -z "${DISPLAY:-}" ]] && command -v xvfb-run >/dev/null 2>&1; then
+    OPENSCAD_CMD=(xvfb-run -a openscad)
+else
+    OPENSCAD_CMD=(openscad)
+fi
+
 mkdir -p -- "$OUTPUT_DIR"
 printf 'OpenSCAD: '
-openscad --version
+"${OPENSCAD_CMD[@]}" --version
 
 for mode in assembled exploded; do
     printf 'Rendering %s mesh preview...\n' "$mode"
-    openscad -o "${OUTPUT_DIR}/zhelm-${mode}.stl" -D "view_mode=\"${mode}\"" "$SOURCE"
+    "${OPENSCAD_CMD[@]}" -o "${OUTPUT_DIR}/zhelm-${mode}.stl" -D "view_mode=\"${mode}\"" "$SOURCE"
 done
 
 for mode in front rear left right top bottom; do
     printf 'Rendering %s orthographic SVG...\n' "$mode"
-    openscad -o "${OUTPUT_DIR}/zhelm-${mode}.svg" -D "view_mode=\"${mode}\"" "$SOURCE"
+    "${OPENSCAD_CMD[@]}" -o "${OUTPUT_DIR}/zhelm-${mode}.svg" -D "view_mode=\"${mode}\"" "$SOURCE"
 done
 
 printf 'Rendered previews: %s\n' "$OUTPUT_DIR"
