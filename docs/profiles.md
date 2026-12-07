@@ -1,73 +1,17 @@
-# Project Profiles
+# ZHelm Engineering Workstreams
 
-Profiles are adoption guides, not production-ready starter applications. Every generated project must replace placeholders and verify its own runtime/security/operations.
+This is a project-specific workstream map, not a declaration that any subsystem is implemented.
 
-## Common baseline for every profile
+## Mechanical and CAD
+Original visual identity, parametric source, modular interfaces, fit/visibility/ventilation, passive prototype, and traceable exports. See [design specification](DESIGN-SPECIFICATION.md) and [mechanical engineering](MECHANICAL-ENGINEERING.md).
 
-- initialize identity with `scripts/bootstrap.py`
-- run `make validate-template`
-- configure real CODEOWNERS/security contacts
-- apply and verify GitHub administration controls
-- customize CI/security checks for the real stack
-- replace placeholder Dockerfile/Makefile application targets
-- complete architecture/development/release documentation
-- establish rollback and recovery evidence appropriate to the system
+## Electronics and firmware
+Protected power architecture, local motor isolation, sensor monitoring, ESP32 state model, bounded authenticated protocol, and fault testing. See [electrical engineering](ELECTRICAL-ENGINEERING.md) and [firmware architecture](FIRMWARE-ARCHITECTURE.md).
 
-## Service / API
+## Companion
+Local pairing, diagnostics, and noncritical configuration only. No remote safety override. See [companion architecture](COMPANION-ARCHITECTURE.md).
 
-Add:
+## Manufacturing and validation
+Controlled BOM, fabrication profiles, inspection, assembly, maintenance, test evidence, and independent safety review. See [manufacturing](MANUFACTURING.md), [test plan](TEST-PLAN.md), and [safety case](SAFETY-CASE.md).
 
-- runtime/package-manager pinning
-- unit/integration/API contract tests
-- authentication/authorization tests
-- database/migration handling
-- container/build validation
-- health/readiness endpoints
-- deployment/rollback strategy
-- logs/metrics/traces and alerting
-- backup/restore if stateful
-
-## Web application
-
-Add:
-
-- frontend build/lint/typecheck/test
-- browser/E2E coverage for critical paths
-- accessibility checks where applicable
-- security headers/session/CSRF controls
-- asset/build provenance as appropriate
-- real backend/API integration verification
-- deployment/rollback and monitoring
-
-## Library / SDK
-
-Add:
-
-- supported runtime matrix
-- API/compatibility tests
-- packaging validation
-- release provenance/signing if required
-- versioning/deprecation policy
-
-## Monorepo
-
-Add:
-
-- workspace-aware change detection
-- package/app ownership boundaries
-- dependency graph validation
-- consistent release/version policy
-- scoped CI without hiding required cross-package integration tests
-
-## Infrastructure / platform
-
-Add:
-
-- IaC formatting/validation/plan checks
-- explicit state/ownership boundaries
-- least-privilege deployment credentials
-- change approval/environment protection
-- rollback/failover/recovery procedures
-- drift detection and observability
-
-Choose the smallest profile that matches the product. Do not add modules merely for checklist completeness.
+Select only the workstream needed for the current milestone. Do not add services or frameworks for checklist completeness.

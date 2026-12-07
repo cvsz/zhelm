@@ -1,111 +1,26 @@
-# Start a project from ztemplate
+# ZHelm Project Startup
 
-This repository is a language-agnostic governance/tooling baseline, not a deployable product.
+## 1. Read project policy
+Read root [AGENTS.md](../AGENTS.md), canonical [ZEAZ policy](https://github.com/cvsz/zeaz/blob/main/zeaz.md), and [safety case](SAFETY-CASE.md).
 
-Use GitHub **Use this template** when independent history is desired, clone the generated repository, and work through a feature branch.
+## 2. Establish project baseline
+Review the repository identity, inherited license/attribution, CODEOWNERS, branch governance, CI workflows, security reporting, and existing ZEAZ tools. Do not overwrite inherited controls without a scoped reviewed change.
 
-## 1. Initialize project identity
-
-Requires Python 3.10+ and Git.
-
-Preview:
-
+## 3. Validate inherited repository tooling
 ```bash
-python3 scripts/bootstrap.py --name my-service --owner my-org --codeowner my-org/maintainers --description 'Describe the product'
+python3 scripts/validate_repo.py
+python3 -m unittest discover -s tests -v
 ```
+These checks do not validate physical design, CAD, electronics, firmware, companion software, or wearable safety.
 
-Apply:
+## 4. Begin design work
+Complete requirements traceability and risk register. Produce original concept views and asset provenance. Select CAD tool and mechanical architecture through ADRs before creating authoritative CAD.
 
-```bash
-python3 scripts/bootstrap.py --name my-service --owner my-org --codeowner my-org/maintainers --description 'Describe the product' --apply
-```
+## 5. Prototype safely
+Build passive/unpowered fit and removal prototypes first. Develop powered movement only on an unoccupied fixture. Keep manual release and motor isolation independent of software and power. Human-worn powered operation remains blocked pending independent review and explicit approval.
 
-Review `git diff` and commit the generated identity marker only after confirming the resulting project metadata and ownership.
+## 6. Implement electronics/software
+Select components, battery, charging, firmware framework, and companion transport through reviewed decisions. Add stack-specific tests and supply-chain controls. Keep AI and companion software supervisory only.
 
-## 2. Validate the inherited baseline
-
-```bash
-make validate-template
-```
-
-This validates repository structure, local Markdown links, and bootstrap behavior. Application-specific Makefile targets intentionally fail until replaced.
-
-## 3. Configure repository administration
-
-The inherited script is dry-run by default:
-
-```bash
-python3 scripts/github_admin.py --repo my-org/my-service
-```
-
-Apply and read back effective settings:
-
-```bash
-gh variable set INDEPENDENT_REVIEWER --repo my-org/my-service --body reviewer-login
-python3 scripts/github_admin.py --repo my-org/my-service --apply
-```
-
-Later verification:
-
-```bash
-python3 scripts/github_admin.py --repo my-org/my-service --verify
-```
-
-This step requires an authenticated `gh` identity with repository Administration permission.
-
-Before applying, set `INDEPENDENT_REVIEWER` to a valid GitHub login that is not the pull request author. The script requires the `verify-independent-approval` status check and verifies that the variable exists. Require that check in branch protection; a workflow job alone does not enforce a merge gate.
-
-Do not treat the presence of the script as proof that branch/security settings are enabled.
-
-## 4. Make project-specific decisions
-
-- choose language/runtime/framework/package manager and supported versions
-- review licensing and attribution
-- replace the placeholder Dockerfile and Makefile application commands
-- set real maintainers/CODEOWNERS
-- replace the generic security support policy
-- define authentication/authorization and data-retention requirements
-- define secrets, environments, release policy, and deployment protections
-- add stack-specific CI/security checks
-- choose backup/recovery/rollback requirements
-- define observability and incident ownership
-
-See [profiles](profiles.md) and the [implementation checklist](../IMPLEMENTATION-CHECKLIST.md).
-
-## 5. Development baseline
-
-Copy `.env.example` to a local ignored `.env`. Add real code, tests, build tooling, security checks, and deterministic dependency installation.
-
-Do not remove inherited security checks merely to simplify CI.
-
-## 6. Operations and release evidence
-
-Complete:
-
-- [architecture](architecture.md)
-- [development](development.md)
-- [release](release.md)
-- [implementation checklist](../IMPLEMENTATION-CHECKLIST.md)
-
-For an application intended for production, establish environment-appropriate evidence for applicable gates such as:
-
-- deployment verification
-- authenticated health/readiness checks
-- structured logs/metrics/traces
-- alert routing
-- backup and isolated restore
-- rollback to a known-good build
-- RPO/RTO
-- load/capacity validation
-- security response contacts
-- incident/runbook procedures
-
-Green repository CI is not proof of application production readiness.
-
-## 7. Public hostnames
-
-Follow the [central Cloudflare/DNS ownership contract](cloudflare-terraform.md). Never introduce duplicate ownership of public DNS or a shared tunnel from an application repository when a designated infrastructure repository already owns it.
-
-## 8. Existing repositories
-
-When adopting this baseline into an established project, do not copy the template wholesale. Follow the [repository rollout guide](repository-rollout.md) and preserve repository-specific architecture, policy, tests, and operational contracts.
+## 7. Release evidence
+Use [test plan](TEST-PLAN.md), [manufacturing requirements](MANUFACTURING.md), [assembly](ASSEMBLY.md), and [maintenance](MAINTENANCE.md). Record exact revisions and residual risks. Do not claim protective performance or production readiness without authoritative evidence.
