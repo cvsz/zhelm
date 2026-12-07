@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_revision": "working-tree",
+  "source_file": "cad/zhelm.scad",
+  "source_sha256": "37694b8030d16ca69cf78a0cbd049ac089bb82157dad7dc0fa23adff2a8d0125",
+  "generator": "OpenSCAD",
+  "generator_version": "OpenSCAD version 2021.01",
+  "renderer_script": "scripts/render_cad.sh",
+  "units": "millimetres",
+  "tessellation_facets": 24,
+  "views": ["assembled", "exploded", "front", "rear", "left", "right", "top", "bottom"],
+  "outputs": {
+    "zhelm-assembled.png": {"size_bytes": 87093, "sha256": "7e1d43aa8ce44b3c2a3f2930595a3865c985b6ea66be92eccff7eae7d07c57bc"},
+    "zhelm-assembled.stl": {"size_bytes": 1313297, "sha256": "677391c704d3969df589fe8137ea142f8f135add6cd5dcc1a1bae9eaae50513b"},
+    "zhelm-bottom.svg": {"size_bytes": 2821, "sha256": "37f8eb3b914766393124f9e2bf1e9a9990924956475e9ee9f1f6ea7c34e56e73"},
+    "zhelm-exploded.png": {"size_bytes": 90502, "sha256": "ba421636487a99025145d116be5411ad11f2b1a90549fd11485776fc0349d8d7"},
+    "zhelm-exploded.stl": {"size_bytes": 1253852, "sha256": "8ab8c279929465f50b1e9a08433b03d55a76c8721087c5da780b1cce0de605f1"},
+    "zhelm-front.svg": {"size_bytes": 1721, "sha256": "9636f595894acbb3c6c4c474b684465a1fa0bc22fa3136391c4f000f8461ab06"},
+    "zhelm-left.svg": {"size_bytes": 2705, "sha256": "996bbc1eef1f9c34ad3366928766dc3653228aa63baecd9d0e7ce066698253c2"},
+    "zhelm-rear.svg": {"size_bytes": 1747, "sha256": "f735e87cb0b120a82e3f8b016ed06ad098e2514bf369fd1d587296546c247fb0"},
+    "zhelm-right.svg": {"size_bytes": 2707, "sha256": "cc16a160d164d59a5f722d654073bba082223cd6acd6b60c096e3fb0f788252f"},
+    "zhelm-top.svg": {"size_bytes": 2798, "sha256": "e6cb43fe5a6a723c2893fb575ac1def2afd0f4ac64aa97b595e09a2904202113"}
+  },
+  "limitations": [
+    "Industrial-design concept only; not a fit model or fabrication drawing.",
+    "No actuator, hinge, linkage, motor mount, latch, or powered movement is represented.",
+    "Not certified PPE and not evidence of fit, optical performance, or physical safety."
+  ]
+}
