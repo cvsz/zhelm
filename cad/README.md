@@ -7,7 +7,7 @@
 - `view_mode="assembled"`: assembled 3D concept.
 - `view_mode="exploded"`: presentation separation of the static faceplate and side/rear panels.
 - `view_mode="front|rear|left|right|top|bottom"`: orthographic 2D projection for SVG preview.
-- Default 220 × 285 × 285 mm values are visualization assumptions, not measured fit dimensions.
+- Default tessellation is 24 facets per full circle for practical preview rendering; increase with OpenSCAD `-D '$fn=48'` for higher visual detail.\n- Default 220 × 285 × 285 mm values are visualization assumptions, not measured fit dimensions.
 - No actuator, hinge, linkage, motor mount, latch, or pinch geometry is represented.
 
 ## Reproducible preview
