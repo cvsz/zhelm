@@ -7,7 +7,7 @@ readonly SOURCE="${REPO_ROOT}/cad/zhelm.scad"
 readonly OUTPUT_DIR="${1:-${TMPDIR:-/tmp}/zhelm-cad-preview}"
 
 fail() {
-    printf 'ERROR: %s\\n' "$*" >&2
+    printf 'ERROR: %s\n' "$*" >&2
     exit 1
 }
 
@@ -26,21 +26,21 @@ fi
 
 mkdir -p -- "$OUTPUT_DIR"
 readonly OPENSCAD_VERSION="$("${OPENSCAD_CMD[@]}" --version 2>&1 | tail -n 1)"
-printf 'OpenSCAD: %s\\n' "$OPENSCAD_VERSION"
+printf 'OpenSCAD: %s\n' "$OPENSCAD_VERSION"
 
 for mode in assembled exploded; do
-    printf 'Rendering %s STL concept mesh...\\n' "$mode"
-    "${OPENSCAD_CMD[@]}" -o "${OUTPUT_DIR}/zhelm-${mode}.stl" -D "view_mode=\\\"$mode\\\"" "$SOURCE"
+    printf 'Rendering %s STL concept mesh...\n' "$mode"
+    "${OPENSCAD_CMD[@]}" -o "${OUTPUT_DIR}/zhelm-${mode}.stl" -D "view_mode=\"$mode\"" "$SOURCE"
 
-    printf 'Rendering %s PNG presentation preview...\\n' "$mode"
-    "${OPENSCAD_CMD[@]}" --imgsize=1600,1200 --viewall --autocenter --projection=o \\
-        --colorscheme=Tomorrow -o "${OUTPUT_DIR}/zhelm-${mode}.png" \\
-        -D "view_mode=\\\"$mode\\\"" "$SOURCE"
+    printf 'Rendering %s PNG presentation preview...\n' "$mode"
+    "${OPENSCAD_CMD[@]}" --imgsize=1600,1200 --viewall --autocenter --projection=o \
+        --colorscheme=Tomorrow -o "${OUTPUT_DIR}/zhelm-${mode}.png" \
+        -D "view_mode=\"$mode\"" "$SOURCE"
 done
 
 for mode in front rear left right top bottom; do
-    printf 'Rendering %s orthographic SVG...\\n' "$mode"
-    "${OPENSCAD_CMD[@]}" -o "${OUTPUT_DIR}/zhelm-${mode}.svg" -D "view_mode=\\\"$mode\\\"" "$SOURCE"
+    printf 'Rendering %s orthographic SVG...\n' "$mode"
+    "${OPENSCAD_CMD[@]}" -o "${OUTPUT_DIR}/zhelm-${mode}.svg" -D "view_mode=\"$mode\"" "$SOURCE"
 done
 
 python3 - "$SOURCE" "$OUTPUT_DIR" "$OPENSCAD_VERSION" "${GITHUB_SHA:-working-tree}" <<'PY'
@@ -88,9 +88,9 @@ manifest = {
         "Not certified PPE and not evidence of fit, optical performance, or physical safety.",
     ],
 }
-(out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+(out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 print(f"Wrote render manifest: {out / 'manifest.json'}")
 PY
 
-printf 'Rendered 10 CAD previews plus manifest: %s\\n' "$OUTPUT_DIR"
-printf '%s\\n' "NOTE: Exports are concept previews, not manufacturing files or fit/safety evidence."
+printf 'Rendered 10 CAD previews plus manifest: %s\n' "$OUTPUT_DIR"
+printf '%s\n' "NOTE: Exports are concept previews, not manufacturing files or fit/safety evidence."
