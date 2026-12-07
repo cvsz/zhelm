@@ -44,6 +44,14 @@ class CadSourceTests(unittest.TestCase):
         altered = self.source.replace('view_mode == "assembled"', 'view_mode == "invalid"', 1)
         self.assertTrue(any("Required view mode missing: assembled" in e for e in MODULE.validate_source(altered)))
 
+    def test_exploded_view_passes_nonzero_explode_amount(self) -> None:
+        altered = self.source.replace("assembly(explode_amount=1);", "assembly(explode_amount=0);", 1)
+        self.assertTrue(any("Exploded view must explicitly pass a non-zero" in e for e in MODULE.validate_source(altered)))
+
+    def test_explode_amount_is_propagated_to_components(self) -> None:
+        altered = self.source.replace("faceplate(explode_amount);", "faceplate();", 1)
+        self.assertTrue(any("Explode amount is not propagated to faceplate" in e for e in MODULE.validate_source(altered)))
+
 
 if __name__ == "__main__":
     unittest.main()
