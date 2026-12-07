@@ -1,13 +1,13 @@
 SHELL := /bin/bash
 
 # --- Project metadata --------------------------------------------------------
-REPO ?= cvsz/ztemplate
+REPO ?= cvsz/zhelm
 BRANCH ?= main
 PERMISSION ?= pull
-NAME ?= REPLACE_ME
-OWNER ?= REPLACE_ME
-CODEOWNER ?= REPLACE_ME
-DESCRIPTION ?= REPLACE_ME
+NAME ?= ZHelm
+OWNER ?= cvsz
+CODEOWNER ?= @cvsz
+DESCRIPTION ?= Original full-scale wearable futuristic helmet prop: modular parametric CAD, motorized faceplate prototype, ESP32 local control, optional PC/mobile companion
 APPLY ?= 0
 DRY_RUN ?= 1
 
@@ -56,7 +56,7 @@ RESET := \033[0m
 # =============================================================================
 .PHONY: help
 help: ## Show this help message
-	@printf '$(BOLD)ztemplate - GitHub Repository Template Makefile$(RESET)\n\n'
+	@printf '$(BOLD)ZHelm - wearable prop repository Makefile$(RESET)\n\n'
 	@printf '$(BOLD)Usage:$(RESET) make <target> [VAR=value]\n\n'
 	@printf '$(BOLD)Project Initialization:$(RESET)\n'
 	@awk '/^.PHONY:.*install/ {getline; print "  make install           - " $$0}' $(MAKEFILE_LIST) | sed 's/## / - /'

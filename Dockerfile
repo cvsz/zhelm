@@ -1,8 +1,8 @@
 # Production-Grade Python Runtime Dockerfile
 FROM python:3.15-alpine AS runtime
 
-LABEL maintainer="maintainers@example.com"
-LABEL description="zTemplate Production-Grade Python Container Baseline"
+LABEL maintainer="ZHelm maintainers"
+LABEL description="ZHelm wearable prop repository baseline container"
 
 WORKDIR /app
 
