@@ -15,6 +15,7 @@ concurrency:
 jobs:
   repository-baseline:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -30,6 +31,17 @@ jobs:
 
       - name: Exercise CAD source regression tests
         run: python3 -m unittest discover -s tests -p 'test_cad_source.py' -v
+
+      - name: Install OpenSCAD for geometry parsing and export checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends openscad
+          openscad --version
+
+      - name: Render assembled, exploded, and orthographic CAD previews
+        run: bash scripts/render_cad.sh /tmp/zhelm-cad-preview
 
       - name: Check for common secret file names
         shell: bash
