@@ -32,13 +32,14 @@ jobs:
       - name: Exercise CAD source regression tests
         run: python3 -m unittest discover -s tests -p 'test_cad_source.py' -v
 
-      - name: Install OpenSCAD for geometry parsing and export checks
+      - name: Install OpenSCAD and headless display support
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends openscad
+          sudo apt-get install --yes --no-install-recommends openscad xvfb
           openscad --version
+          xvfb-run --help >/dev/null
 
       - name: Render assembled, exploded, and orthographic CAD previews
         run: bash scripts/render_cad.sh /tmp/zhelm-cad-preview
