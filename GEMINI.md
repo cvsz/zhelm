@@ -1,11 +1,15 @@
-# GEMINI.md — Gemini CLI Operating Instructions
+# GEMINI.md — ZHelm Gemini CLI Instructions
 
 Read `AGENTS.md` first and use `ZEAZ-INTRODUCTION.md` as the cross-agent execution framework.
 
-## Core Directives
-
-- **Contextual Precedence:** Instructions found in `GEMINI.md` and repository guidance (`AGENTS.md`, `ZEAZ-INTRODUCTION.md`) take absolute precedence.
-- **Safety & Security:** Safety, security, legal, and authorization boundaries outrank operator/task instructions. Never expose secrets, bypass required checks, or weaken security.
-- **Evidence-Based Execution:** Inspect exact repository state before editing. Use canonical evidence states (`VERIFIED`, `PARTIALLY VERIFIED`, `UNVERIFIED`, `BLOCKED`, `NOT APPLICABLE`). Distinguish implementation, verification, deployment, and production readiness.
-- **Minimal & Surgical Changes:** Fix root causes using the smallest safe change. Preserve unrelated local work and template portability.
-- **Validation:** Run relevant project validation (e.g., `make validate-template`, `python3 scripts/bootstrap.py`, pytest) and verify changes against repository standards.
+## Core directives
+- Preserve the ZHelm safety boundary: wearable prop, not certified PPE.
+- Manual release and local motor isolation remain independent of firmware, battery, network, AI, voice, and companion.
+- Powered mechanism tests use unoccupied fixtures; powered human-worn movement is blocked pending independent review and explicit approval.
+- No AI/voice/remote command may override local interlocks.
+- Inspect exact repository state; preserve user changes; make the smallest safe change.
+- Keep CAD source authoritative and exports traceable.
+- Preserve inherited ZEAZ governance, CI, and security controls.
+- Validate external input and keep secrets out of source/logs/artifacts.
+- Use canonical evidence states; distinguish implementation, verification, deployment, and production readiness.
+- Never claim certified protective performance or physical safety without authoritative evidence.
