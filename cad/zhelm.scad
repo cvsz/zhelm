@@ -3,7 +3,7 @@
 // This is an industrial-design envelope only: not a fit model, fabrication
 // drawing, mechanism, PPE design, or evidence of safe wearable operation.
 
-$fn = 72;
+$fn = 24; // Preview-friendly CGAL complexity; override with -D '$fn=48' for detail.
 
 // Editable envelope assumptions; replace only after headform and fit studies.
 helmet_width = 220;
