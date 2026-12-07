@@ -33,16 +33,16 @@ class CadSourceTests(unittest.TestCase):
         self.assertTrue(any("Protected character/brand" in e for e in MODULE.validate_source(altered)))
 
     def test_view_mode_is_required(self) -> None:
-        altered = self.source.replace('} else if (view_mode == "bottom") {', '} else if (view_mode == "bottom_removed") {', 1)
+        altered = self.source.replace('view_mode == "bottom"', 'view_mode == "bottom_removed"', 1)
         self.assertTrue(any("Required view mode missing: bottom" in e for e in MODULE.validate_source(altered)))
 
     def test_orthographic_projection_is_required(self) -> None:
         altered = self.source.replace("projection(cut=false)", "projection(cut=true)")
         self.assertTrue(any("Orthographic projection support missing" in e for e in MODULE.validate_source(altered)))
 
-    def test_top_level_view_dispatch_is_required(self) -> None:
-        altered = self.source.replace('if (view_mode == "assembled") {', 'if (view_mode == "invalid") {', 1)
-        self.assertTrue(any("Top-level view_mode dispatch missing" in e for e in MODULE.validate_source(altered)))
+    def test_assembled_entry_view_is_required(self) -> None:
+        altered = self.source.replace('view_mode == "assembled"', 'view_mode == "invalid"', 1)
+        self.assertTrue(any("Required view mode missing: assembled" in e for e in MODULE.validate_source(altered)))
 
 
 if __name__ == "__main__":
