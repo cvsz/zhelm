@@ -19,7 +19,7 @@ bash scripts/render_cad.sh
 bash scripts/render_cad.sh /tmp/zhelm-review
 ```
 
-The script writes two STL concept previews and six orthographic SVG previews. Default output is under the system temporary directory. These are disposable visualization artifacts, not manufacturing exports. Record tool version, source revision, settings, and checksums before retaining derived exports.
+The script writes two STL concept previews and six orthographic SVG previews. Default output is under the system temporary directory. CI retains the eight generated preview files as a seven-day Actions artifact named with the exact commit SHA. These are disposable visualization artifacts, not manufacturing exports. Record tool version, source revision, settings, and checksums before retaining derived exports.
 
 CI runs the same renderer on every pull request. A successful render proves only that OpenSCAD parsed and exported these concept views; it does not prove geometry suitability, dimensions, fit, optical performance, or safety.
 
