@@ -1,46 +1,5 @@
-# Release
+# ZHelm Release Policy
 
-## Scope
+Release artifacts only with exact source revision and applicable validation evidence. CAD exports include source revision, units, tool version, settings, and checksums. Firmware artifacts require reproducible builds and signing before update capability is enabled. Keep BOM, license/asset provenance, changelog, and residual risks current.
 
-This template provides release guidance and release-note configuration. It does **not** provide a generic artifact-publishing workflow because publishing credentials, registries, signing, environments, and approval policy are project-specific.
-
-## Versioning
-
-Use an explicit versioning policy. Semantic Versioning is recommended for reusable software unless the project defines a better scheme.
-
-## Release checklist
-
-1. Confirm the release commit is the intended exact head.
-2. Ensure required CI/security checks pass on that exact head.
-3. Confirm protected-branch/admin controls are effective.
-4. Update `CHANGELOG.md` and compatibility/migration notes.
-5. Verify deployment and rollback procedures.
-6. Verify migrations and data rollback/forward strategy when applicable.
-7. Verify required backup/restore evidence for stateful systems.
-8. Create/push the release tag according to project policy.
-9. Publish artifacts only from trusted workflows/environments.
-10. Generate provenance/signing/attestation where required.
-11. Verify the published artifact and deployed environment.
-12. Record release evidence and remaining known risk separately.
-
-## Production readiness
-
-Release authorization and production readiness are distinct.
-
-A maintainer may authorize a release with accepted risk, but accepted risk does not convert `PARTIALLY VERIFIED`, `UNVERIFIED`, or `BLOCKED` readiness gates into `VERIFIED`.
-
-Use the canonical evidence definitions in `../ZEAZ-INTRODUCTION.md`.
-
-## Rollback
-
-Document and test, as appropriate:
-
-- last known-good artifact/build
-- application rollback
-- safe database/data migration handling
-- configuration rollback
-- credential/artifact invalidation after compromise
-- traffic/routing rollback
-- operator and stakeholder communication
-
-A rollback document without environment-appropriate execution evidence is not proof that recovery will work.
+Required gates: exact-head CI/security; source/diff review; CAD/firmware provenance; independent reviews and approvals; accurate safety-case state. Never claim certified PPE, safe powered human-worn operation, completed security audit, or production readiness without authoritative evidence. Publishing does not authorize physical use.

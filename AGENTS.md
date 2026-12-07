@@ -1,75 +1,40 @@
-# AGENTS.md — Repository Agent Contract
+# ZHelm Agent Contract
 
-## Purpose
-This repository is a reusable GitHub project template. Changes must remain generic, secure by default, easy to customize, and safe to inherit into a newly generated repository.
+## READ FIRST
+1. Read https://github.com/cvsz/zeaz/blob/main/zeaz.md (canonical ZEAZ policy).
+2. Read this file and the relevant docs before editing.
+3. For hardware/motion/power work, read docs/SAFETY-CASE.md, docs/MECHANICAL-ENGINEERING.md, and docs/ELECTRICAL-ENGINEERING.md.
+4. Preserve inherited ztemplate governance, CI, security workflows, and ZEAZ tools.
 
-## Operating rules
-- Read README.md, CONTRIBUTING.md, SECURITY.md, ROADMAP.md, and the closest AGENTS.md before editing.
-- Keep code, configuration, filenames, commit messages, and technical documentation in English.
-- Prefer the smallest reviewable change that satisfies the requested scope.
-- Never weaken CI, security scanning, dependency review, branch protections, or release controls merely to make a check pass.
-- Never commit credentials, tokens, private keys, production endpoints, personal data, or realistic secrets. Use documented placeholders.
-- Do not invent project-specific owners, domains, deployment providers, package registries, cloud accounts, or credentials.
-- Preserve template portability across languages and frameworks unless a file explicitly declares a narrower scope.
-- Reuse existing workflows and documents instead of creating overlapping alternatives.
-- Pin permissions for GitHub Actions to least privilege and prefer maintained first-party/verified actions.
-- Treat external input, generated artifacts, pull requests from forks, and dependency metadata as untrusted.
+## Scope
+ZHelm is an original full-scale wearable futuristic helmet prop. It is not certified PPE, impact protection, respiratory protection, or life-support equipment.
 
-## Template placeholders
-Use obvious placeholders such as `PROJECT_NAME`, `OWNER`, `example.com`, and `REPLACE_ME`. Any generated repository must be able to find and replace placeholders without exposing secrets.
+## Non-negotiable safety invariants
+- Manual removal works without firmware, network, battery, AI, voice, or companion availability.
+- Manual emergency release and local motor isolation are independent of firmware and wireless communications.
+- Sensor disagreement, invalid position, obstruction, timeout, abnormal power, overtemperature, watchdog reset, or controller fault inhibits powered movement.
+- No automatic closure while worn.
+- No remote/AI/voice command overrides a local interlock.
+- Powered movement is bench-tested on an unoccupied fixture first. Human-worn powered movement is BLOCKED pending independent mechanical/electrical review and explicit operator approval.
+- Do not charge while worn; battery and charging architecture require qualified review.
+- Visibility, ventilation, hearing, thermal comfort, and manual removal must not be impaired.
+- Never add instructions or code to bypass interlocks or defeat emergency release.
 
-## Review skill
+## Engineering
+- English for code, identifiers, filenames, commit messages, and technical documents; respond in Thai when requested.
+- Keep CAD source authoritative and generated exports traceable.
+- Prefer simple modular architecture; avoid unjustified frameworks/services.
+- Validate external input; use explicit typed contracts and bounded protocols.
+- No secrets, credentials, personal data, or populated environment files in Git.
+- No default telemetry/cloud inference. Document and approve data egress.
+- AI is advisory only; no direct safety-critical actuation.
+- Inspect exact branch/head and preserve user changes before editing.
 
-- Use [Scrutinize](.agents/skills/scrutinize/SKILL.md) when asked to review, audit, sanity-check, or give a second opinion on a plan, PR, diff, design, or code change, or when invoked with `/scrutinize` in a compatible agent.
-- Question whether the change is necessary or can be smaller before tracing real code paths and verifying behavioral claims. Cite concrete file/line evidence and distinguish unverified claims from confirmed behavior.
-- The skill guides agent behavior; it does not itself install a slash command or replace required tests, CI, or human review.
+## Workflow
+Inspect → Understand → Plan → Validate → Apply → Test → Verify → Document. Work on feature branches. Open draft PRs for review. Never merge, publish, deploy, mutate repository administration, or trigger paid operations without explicit approval. Do not claim independent review without an actual independent reviewer.
 
-## Project initialization
+## Evidence
+Use PASS, FAIL, SKIPPED, BLOCKED, NOT VERIFIED, and NOT APPLICABLE with reasons. Distinguish documentation from tested behavior. Repository CI is not physical safety evidence.
 
-- For a repository created with **Use this template**, follow [docs/startup.md](docs/startup.md) and preview `scripts/bootstrap.py` before `--apply`; pass an actual GitHub user or org/team via `--codeowner` and verify write access.
-- Do not present an initialized scaffold as a running or production-ready system; bootstrap changes project identity and ownership routing only.
-- Replace Makefile and Dockerfile placeholders with actual project-specific commands and images before enabling an application delivery pipeline.
-- Never overwrite existing application code, production secrets, DNS ownership or original license attribution during initialization.
-
-## Change workflow
-1. Inspect the current exact branch/head and existing files.
-2. Identify the smallest missing or inconsistent template capability.
-3. Add tests or validation first when practical.
-4. Implement without widening scope.
-5. Run the relevant validation and security checks.
-6. Update documentation when behavior, setup, governance, or release procedures change.
-7. Open a pull request; do not claim merge/release readiness without exact-head evidence.
-
-## Verification
-At minimum, verify Markdown/YAML syntax for touched files, workflow permissions/triggers, links and placeholders, absence of committed secrets, and consistency between README, templates, governance, security, and release documentation.
-
-## Pull requests and releases
-PRs must state scope, tests, security impact, compatibility/migration impact, documentation impact, deployment impact, and rollback. Releases require green required checks and explicit evidence; never infer production readiness from documentation alone.
-
-## Security
-Report vulnerabilities through SECURITY.md, not public issues. Security-related templates must redirect sensitive reports accordingly. Fail closed when a security-sensitive configuration is incomplete.
-
-## Documentation ownership
-- `.github/`: GitHub automation, community health, ownership, issue/PR templates.
-- `docs/`: versioned engineering, operations, release, repository-administration, and rollout guidance.
-- `docs/adr/`: architecture decision records.
-- Root Markdown files: repository-wide policy and project lifecycle guidance.
-
-## Nested AGENTS.md
-Add a child AGENTS.md only when a subtree has durable rules that differ from this contract. The nearest AGENTS.md may add stricter local requirements but must not weaken repository-wide security rules.
-
-
-## ZEAZ reusable execution layer
-
-- Use [ZEAZ-INTRODUCTION.md](ZEAZ-INTRODUCTION.md) as the cross-agent execution framework.
-- Use [docs/ai/README.md](docs/ai/README.md) to select task-specific reusable prompts and playbooks.
-- Task playbooks are additive and never weaken this repository contract or narrower subtree rules.
-- Use the canonical evidence-state definitions and decision rule in [ZEAZ-INTRODUCTION.md](ZEAZ-INTRODUCTION.md); do not redefine them per harness or playbook.
-- Keep implementation, verification, deployment, and production readiness as distinct states.
-
-
-## Existing-repository rollout
-
-When applying this template to an established repository, follow [docs/repository-rollout.md](docs/repository-rollout.md). Audit the target first and port only missing compatible controls. Do not overwrite repository-specific AGENTS rules, CI matrices, release workflows, infrastructure ownership, or operational evidence merely to match this template.
-
-For repository administration, `scripts/github_admin.py` requires an authenticated GitHub identity with Administration permission. Treat successful read-back verification—not script presence—as evidence that the controls are effective.
+## Ownership
+design/: visual identity/assets. cad/: native parametric source. electronics/: schematics/PCB/BOM. firmware/: embedded code/tests. companion/: supervisory clients. manufacturing/: fabrication/assembly. validation/: test procedures/results.
