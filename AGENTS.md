@@ -1,10 +1,12 @@
 # ZHelm Agent Contract
 
 ## READ FIRST
-1. Read https://github.com/cvsz/zeaz/blob/main/zeaz.md (canonical ZEAZ policy).
-2. Read this file and the relevant docs before editing.
-3. For hardware/motion/power work, read docs/SAFETY-CASE.md, docs/MECHANICAL-ENGINEERING.md, and docs/ELECTRICAL-ENGINEERING.md.
-4. Preserve inherited ztemplate governance, CI, security workflows, and ZEAZ tools.
+1. Read the canonical [ZEAZ engineering policy](https://github.com/cvsz/zeaz/blob/main/zeaz.md).
+2. Read this file, README.md, CONTRIBUTING.md, SECURITY.md, ROADMAP.md, and the closest applicable instructions.
+3. Read [ZEAZ-INTRODUCTION.md](ZEAZ-INTRODUCTION.md) as the cross-agent execution framework.
+4. For architecture work, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and relevant ADRs.
+5. For hardware/motion/power work, read [docs/SAFETY-CASE.md](docs/SAFETY-CASE.md), [docs/MECHANICAL-ENGINEERING.md](docs/MECHANICAL-ENGINEERING.md), and [docs/ELECTRICAL-ENGINEERING.md](docs/ELECTRICAL-ENGINEERING.md).
+6. Preserve inherited ztemplate governance, CI, security workflows, and ZEAZ tooling.
 
 ## Scope
 ZHelm is an original full-scale wearable futuristic helmet prop. It is not certified PPE, impact protection, respiratory protection, or life-support equipment.
@@ -29,12 +31,28 @@ ZHelm is an original full-scale wearable futuristic helmet prop. It is not certi
 - No default telemetry/cloud inference. Document and approve data egress.
 - AI is advisory only; no direct safety-critical actuation.
 - Inspect exact branch/head and preserve user changes before editing.
+- Never weaken CI, security scanning, dependency review, branch protections, or release controls to make checks pass.
+
+## ZEAZ and review workflow
+- Use [ZEAZ-INTRODUCTION.md](ZEAZ-INTRODUCTION.md) for lifecycle and canonical evidence-state semantics.
+- Use [docs/ai/README.md](docs/ai/README.md) to select task-specific prompts/playbooks when relevant.
+- Use [Scrutinize](.agents/skills/scrutinize/SKILL.md) for audits, reviews, second opinions, and design/PR/diff assessments.
+- Playbooks and tool-specific instructions are additive; they cannot weaken this contract or canonical ZEAZ policy.
+- Keep implementation, verification, deployment, and production readiness as distinct states.
 
 ## Workflow
 Inspect → Understand → Plan → Validate → Apply → Test → Verify → Document. Work on feature branches. Open draft PRs for review. Never merge, publish, deploy, mutate repository administration, or trigger paid operations without explicit approval. Do not claim independent review without an actual independent reviewer.
 
 ## Evidence
-Use PASS, FAIL, SKIPPED, BLOCKED, NOT VERIFIED, and NOT APPLICABLE with reasons. Distinguish documentation from tested behavior. Repository CI is not physical safety evidence.
+Use canonical evidence states from ZEAZ-INTRODUCTION.md: VERIFIED, PARTIALLY VERIFIED, UNVERIFIED, BLOCKED, NOT APPLICABLE. Report executed failures and skipped checks honestly. Distinguish documentation from tested behavior. Repository CI is not physical safety evidence.
 
 ## Ownership
-design/: visual identity/assets. cad/: native parametric source. electronics/: schematics/PCB/BOM. firmware/: embedded code/tests. companion/: supervisory clients. manufacturing/: fabrication/assembly. validation/: test procedures/results.
+- `design/`: visual identity and asset provenance.
+- `cad/`: native parametric source and derived exports.
+- `electronics/`: schematics, PCB source, BOM, and fixtures.
+- `firmware/`: embedded code and tests.
+- `companion/`: supervisory clients only.
+- `manufacturing/`: fabrication and assembly.
+- `validation/`: test procedures and evidence.
+
+Add nested AGENTS.md only for durable subtree-specific rules that are stricter than this contract.
