@@ -12,11 +12,10 @@ helmet_height = 285;
 shell_wall_visual = 4;
 visor_width = 148;
 visor_height = 48;
-faceplate_gap = 3;
-explode = 0;                 // 0 = assembled, 1 = presentation exploded view
+explode = 0; // 0 = assembled; 1 = presentation exploded
+view_mode = "assembled"; // assembled, exploded, front, rear, left, right, top, bottom
 show_reference_envelope = false;
 show_internal_concept = true;
-show_labels = false;
 
 module ellipsoid(size=[100,100,100]) {
     scale([size[0]/2, size[1]/2, size[2]/2]) sphere(r=1);
@@ -135,4 +134,24 @@ module assembly() {
     if (show_reference_envelope) reference_envelope();
 }
 
-assembly();
+// Orthographic modes use projection() so OpenSCAD can export clean SVG previews.
+// Front is viewed from -Y; rear from +Y; left/right refer to wearer orientation.
+if (view_mode == "assembled") {
+    assembly();
+} else if (view_mode == "exploded") {
+    let(explode=1) assembly();
+} else if (view_mode == "front") {
+    projection(cut=false) rotate([-90,0,0]) assembly();
+} else if (view_mode == "rear") {
+    projection(cut=false) rotate([90,0,0]) assembly();
+} else if (view_mode == "left") {
+    projection(cut=false) rotate([0,-90,0]) assembly();
+} else if (view_mode == "right") {
+    projection(cut=false) rotate([0,90,0]) assembly();
+} else if (view_mode == "top") {
+    projection(cut=false) assembly();
+} else if (view_mode == "bottom") {
+    projection(cut=false) rotate([180,0,0]) assembly();
+} else {
+    assert(false, "Unsupported view_mode. See cad/README.md.");
+}
