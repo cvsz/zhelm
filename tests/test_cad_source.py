@@ -1,5 +1,6 @@
 """Structural regression tests for parametric CAD source."""
 from __future__ import annotations
+
 import importlib.util
 import unittest
 from pathlib import Path
@@ -11,22 +12,38 @@ if SPEC is None or SPEC.loader is None:
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
+
 class CadSourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.source = (ROOT / "cad" / "zhelm.scad").read_text(encoding="utf-8")
+
     def test_source_passes(self) -> None:
         self.assertEqual(MODULE.validate_source(self.source), [])
+
     def test_missing_module_fails(self) -> None:
         altered = self.source.replace("module visor()", "module visor_removed()", 1)
         self.assertTrue(any("Required module missing: visor" in e for e in MODULE.validate_source(altered)))
+
     def test_unbalanced_delimiter_fails(self) -> None:
         self.assertTrue(any("Unclosed delimiter" in e for e in MODULE.validate_source(self.source + "{")))
+
     def test_protected_brand_fails(self) -> None:
-        self.assertTrue(any("Protected character/brand" in e for e in MODULE.validate_source(self.source + "\n// Iron Man")))
-    def test_top_level_assembly_required(self) -> None:
-        altered = self.source.replace("assembly();", "// removed", 1)
-        self.assertTrue(any("Top-level assembly()" in e for e in MODULE.validate_source(altered)))
+        altered = self.source + "\n// Iron Man"
+        self.assertTrue(any("Protected character/brand" in e for e in MODULE.validate_source(altered)))
+
+    def test_view_mode_is_required(self) -> None:
+        altered = self.source.replace('} else if (view_mode == "bottom") {', '} else if (view_mode == "bottom_removed") {', 1)
+        self.assertTrue(any("Required view mode missing: bottom" in e for e in MODULE.validate_source(altered)))
+
+    def test_orthographic_projection_is_required(self) -> None:
+        altered = self.source.replace("projection(cut=false)", "projection(cut=true)")
+        self.assertTrue(any("Orthographic projection support missing" in e for e in MODULE.validate_source(altered)))
+
+    def test_top_level_view_dispatch_is_required(self) -> None:
+        altered = self.source.replace('if (view_mode == "assembled") {', 'if (view_mode == "invalid") {', 1)
+        self.assertTrue(any("Top-level view_mode dispatch missing" in e for e in MODULE.validate_source(altered)))
+
 
 if __name__ == "__main__":
     unittest.main()
