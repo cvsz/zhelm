@@ -1,22 +1,28 @@
-# ZHelm Foundation Report
+# ZHelm Engineering Progress Report
 
-## Decisions applied
-- Full-scale wearable prop.
-- Original futuristic design direction, not a copyrighted character/film-prop replica.
-- Motorized faceplate as prototype concept.
-- Independent manual release and local motor isolation.
-- ESP32 local controller plus optional PC/mobile supervisory companion.
-- Local-first operation; no default cloud/telemetry.
-- AI/voice/remote interfaces cannot override local safety.
+## Applied
+- Full-scale original wearable-prop concept; not a protected character/film-prop replica.
+- Hybrid ESP32 local-control concept with optional PC/mobile supervisory companion.
+- Manual release and local motor isolation remain independent safety requirements.
+- AI, voice, and remote clients cannot override local interlocks.
+- Added editable OpenSCAD concept source at `cad/zhelm.scad`, CAD tool ADR 0002, static validator, and regression tests.
+- Added CAD rendering guidance and updated roadmap.
 
-## Repository changes
-Specialized project identity and agent contract while preserving inherited ZEAZ governance, CI, security workflows, and tools. Added product requirements, architecture, design, mechanical/electrical, firmware/companion, safety, threat-model, test, manufacturing, assembly, maintenance, and ADR documentation.
+## Evidence
+| Area | State | Evidence / limitation |
+|---|---|---|
+| Repository foundation | VERIFIED | Existing foundation PR and baseline CI |
+| CAD source structure | PARTIALLY VERIFIED | Static checks; OpenSCAD render not executed here |
+| CAD geometry and fit | UNVERIFIED | Concept envelope only; no headform/tolerances/fit validation |
+| Electronics | NOT STARTED | No schematic, BOM, or hardware |
+| Firmware | NOT STARTED | No executable firmware |
+| Companion | NOT STARTED | No application implementation |
+| Physical prototype | NOT STARTED | No parts or physical tests |
+| Independent safety review | BLOCKED | Qualified independent review not obtained |
+| Powered human-worn operation | BLOCKED | Requires exact-revision independent review and explicit approval |
 
-## Evidence status
-Repository inspection: PASS. Documentation authored in feature branch: PASS. Local validation: NOT RUN. CI on PR head: NOT RUN. CAD/electronics/firmware/companion: NOT STARTED. Physical validation and independent safety review: NOT STARTED. Powered human-worn trial: BLOCKED.
+## Safety and scope
+ZHelm is not certified PPE or protective equipment. The faceplate is static; no actuator, hinge, linkage, motor mount, or movement logic is represented. No fabrication-ready geometry or wearable-safety claim is made.
 
-## Residual risks
-Faceplate mechanism, actuator/sensors, battery, visor material, thermal behavior, ergonomics, and tolerances remain unspecified and unvalidated. Keep powered motion disabled until the complete system passes review and tests.
-
-## Next
-Complete traceability/risk register and original orthographic concepts, then select CAD/mechanical architecture through ADR.
+## Next gates
+Measure fit against an appropriate headform; review visibility and ventilation; define module interfaces and tolerances; then independently review before detailed moving geometry. Electronics, firmware, companion, and physical validation require separate approved workstreams.
