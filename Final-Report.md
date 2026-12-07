@@ -9,25 +9,25 @@
 - Added assembled/exploded 3D preview modes and six orthographic SVG projection modes.
 - Added reproducible headless-capable renderer at `scripts/render_cad.sh`.
 - Extended CI to install OpenSCAD/Xvfb, render all eight concept previews, and retain them as a seven-day Actions artifact.
-- Updated README, design specification, CAD instructions, roadmap, and PR evidence.
+- Updated README, ABOUT, CHANGELOG, startup guide, design specification, CAD instructions, roadmap, and PR evidence.
 
 ## Exact-head verification
 
-Repository: `cvsz/zhelm`
-Branch: `feat/zhelm-product-foundation`
-Verified commit: `8842abd76248056ce1f43ebf56e2a0cb74cfd59c`
+Implementation and documentation head verified: `5e35f88acbf8c208eb0c8dae87ec5545d3553f9a`
 
 | Check | State | Evidence |
 |---|---|---|
-| Repository structure, links, syntax, secret checks | VERIFIED | CI run 47893235387 |
-| Existing repository tests | VERIFIED | CI run 47893235387 |
-| CAD structural validator | VERIFIED | CI run 47893235387 |
-| Seven CAD regression tests | VERIFIED | CI run 47893235387 |
-| OpenSCAD rendering (2 STL + 6 SVG) | VERIFIED | CI run 47893235387, OpenSCAD 2021.01 |
-| CAD preview artifact upload | VERIFIED | Artifact `zhelm-cad-previews-385c90fd47098270357fbc4a0d14b67527bbe037`, 7-day retention |
-| Dependency Review | VERIFIED | Run 47893235241 |
-| CodeQL | VERIFIED | Run 47893235235 |
-| Independent human review | BLOCKED | No eligible independent reviewer is configured/available; `policedbc` review request was rejected because the account is not a repository collaborator |
+| Repository structure, links, syntax, secret checks | VERIFIED | CI run 47893706375 |
+| Existing repository tests | VERIFIED | CI run 47893706375 |
+| CAD structural validator | VERIFIED | CI run 47893706375 |
+| Seven CAD regression tests | VERIFIED | CI run 47893706375 |
+| OpenSCAD rendering (2 STL + 6 SVG) | VERIFIED | CI run 47893706375, OpenSCAD 2021.01 |
+| CAD preview artifact upload | VERIFIED | Artifact `zhelm-cad-previews-949201e56f9571f51d47bee5662571f50a014a11`, 7-day retention |
+| Dependency Review | VERIFIED | Run 47893706366 |
+| CodeQL | VERIFIED | Run 47893706050 |
+| Independent human review | BLOCKED | No eligible independent reviewer is configured/available; `policedbc` request was rejected because the account is not a repository collaborator |
+
+This report revision is documentation-only; all implementation files are unchanged from the verified head above.
 
 ## Engineering status
 
