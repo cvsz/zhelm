@@ -12,7 +12,7 @@ Checked items mean decisions/documentation or source scaffolding only, not physi
 
 ## M1 — Industrial design
 - [x] Original identity and initial design language
-- [x] Parametric concept envelope and assembled/exploded preview modes
+- [x] Parametric concept envelope and assembled/exploded preview modes\n- [x] Six orthographic SVG preview modes and reproducible renderer source
 - [ ] Front/rear/left/right/top/bottom reviewed orthographic views
 - [ ] Fit, visibility, service-access envelope
 - [ ] Asset originality/provenance review
