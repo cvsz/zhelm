@@ -53,14 +53,14 @@ def validate_source(source: str) -> list[str]:
     if not re.search(r"(?m)^\s*if\s*\(view_mode\s*==", code):
         errors.append("Top-level view_mode dispatch missing.")
     for module in ("faceplate", "side_pods", "rear_service_panel", "assembly"):
-        if not re.search(rf"\\bmodule\\s+{module}\\s*\\(explode_amount\\s*=", code):
+        if not re.search(rf"\bmodule\s+{module}\s*\(explode_amount\s*=", code):
             errors.append(f"Explode parameter missing from module: {module}")
-    if not re.search(r'view_mode\\s*==\\s*"exploded"\\)\\s*\\{\\s*assembly\\(explode_amount\\s*=\\s*1\\)', code):
+    if not re.search(r'view_mode\s*==\s*"exploded"\)\s*\{\s*assembly\(explode_amount\s*=\s*1\)', code):
         errors.append("Exploded view must explicitly pass a non-zero explode amount.")
-    if not re.search(r'view_mode\\s*==\\s*"assembled"\\)\\s*\\{\\s*assembly\\(explode_amount\\s*=\\s*explode\\)', code):
+    if not re.search(r'view_mode\s*==\s*"assembled"\)\s*\{\s*assembly\(explode_amount\s*=\s*explode\)', code):
         errors.append("Assembled view must preserve the configurable explode parameter.")
     for module in ("faceplate", "side_pods", "rear_service_panel"):
-        if not re.search(rf"\\b{module}\\(explode_amount\\)", code):
+        if not re.search(rf"\b{module}\(explode_amount\)", code):
             errors.append(f"Explode amount is not propagated to {module}")
 
     if "millimetres" not in source or "+Z up" not in source or "-Y forward" not in source:
@@ -81,7 +81,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print("PASS: CAD source structure, view modes, and project invariants.")
+    print("PASS: CAD source structure, view modes, explode propagation, and project invariants.")
     print("NOTE: OpenSCAD rendering is a separate CI check.")
     return 0
 
