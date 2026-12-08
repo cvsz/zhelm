@@ -97,10 +97,10 @@ Use this checklist after creating a repository from `ztemplate`, or as an audit 
 
 ## Documentation
 
-- [ ] Complete `docs/architecture.md`.
-- [ ] Complete `docs/development.md`.
-- [ ] Complete `docs/release.md`.
-- [ ] Add ADRs for material decisions.
+- [x] Complete `docs/architecture.md`.
+- [x] Complete `docs/development.md`.
+- [x] Complete `docs/release.md`.
+- [x] Add ADRs for material decisions.
 - [ ] Document operational ownership and support expectations.
 
 ## Final verification
