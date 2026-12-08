@@ -32,6 +32,9 @@ jobs:
       - name: Exercise CAD source regression tests
         run: python3 -m unittest discover -s tests -p 'test_cad_source.py' -v
 
+      - name: Validate CAD renderer shell syntax
+        run: bash -n scripts/render_cad.sh
+
       - name: Install OpenSCAD and headless display support
         shell: bash
         run: |
@@ -41,10 +44,10 @@ jobs:
           openscad --version
           xvfb-run --help >/dev/null
 
-      - name: Render assembled, exploded, and orthographic CAD previews
+      - name: Render ten assembled, exploded, and orthographic CAD exports plus manifest
         run: bash scripts/render_cad.sh /tmp/zhelm-cad-preview
 
-      - name: Upload CAD concept previews for review
+      - name: Upload CAD concept previews and render manifest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: zhelm-cad-previews-${{ github.sha }}

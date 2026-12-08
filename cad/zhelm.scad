@@ -61,9 +61,9 @@ module visor() {
         }
 }
 
-module faceplate() {
+module faceplate(explode_amount=0) {
     // Static conceptual lower mask. No hinge, motor, linkage, or pinch geometry.
-    translate([0, -helmet_depth*0.455 - explode*22, -helmet_height*0.115])
+    translate([0, -helmet_depth*0.455 - explode_amount*22, -helmet_height*0.115])
         hull() {
             translate([-helmet_width*0.36, 0, 18]) sphere(r=7);
             translate([ helmet_width*0.36, 0, 18]) sphere(r=7);
@@ -83,18 +83,18 @@ module brow_armor() {
         }
 }
 
-module side_pods() {
+module side_pods(explode_amount=0) {
     for (side=[-1,1]) {
-        translate([side*(helmet_width*0.465 + explode*14), 3, -4])
+        translate([side*(helmet_width*0.465 + explode_amount*14), 3, -4])
             ellipsoid([20, helmet_depth*0.48, helmet_height*0.38]);
         // Decorative inset; deliberately contains no electronics or wiring.
-        translate([side*(helmet_width*0.478 + explode*14), -4, -7])
+        translate([side*(helmet_width*0.478 + explode_amount*14), -4, -7])
             ellipsoid([5, 48, 66]);
     }
 }
 
-module rear_service_panel() {
-    translate([0, helmet_depth*0.455 + explode*12, -helmet_height*0.04])
+module rear_service_panel(explode_amount=0) {
+    translate([0, helmet_depth*0.455 + explode_amount*12, -helmet_height*0.04])
         ellipsoid([helmet_width*0.55, 8, helmet_height*0.48]);
 }
 
@@ -121,13 +121,13 @@ module reference_envelope() {
             ellipsoid([helmet_width*0.66, helmet_depth*0.62, helmet_height*0.66]);
 }
 
-module assembly() {
+module assembly(explode_amount=0) {
     color([0.72,0.76,0.82]) crown_shell();
     color([0.12,0.16,0.22]) visor();
-    color([0.48,0.53,0.60]) faceplate();
+    color([0.48,0.53,0.60]) faceplate(explode_amount);
     color([0.62,0.67,0.74]) brow_armor();
-    color([0.42,0.48,0.56]) side_pods();
-    color([0.55,0.60,0.68]) rear_service_panel();
+    color([0.42,0.48,0.56]) side_pods(explode_amount);
+    color([0.55,0.60,0.68]) rear_service_panel(explode_amount);
     if (show_internal_concept)
         color([0.2,0.55,0.65,0.35]) inner_frame_concept();
     color([0.32,0.37,0.44]) lower_trim();
@@ -137,9 +137,9 @@ module assembly() {
 // Orthographic modes use projection() so OpenSCAD can export clean SVG previews.
 // Front is viewed from -Y; rear from +Y; left/right refer to wearer orientation.
 if (view_mode == "assembled") {
-    assembly();
+    assembly(explode_amount=explode);
 } else if (view_mode == "exploded") {
-    let(explode=1) assembly();
+    assembly(explode_amount=1);
 } else if (view_mode == "front") {
     projection(cut=false) rotate([-90,0,0]) assembly();
 } else if (view_mode == "rear") {
