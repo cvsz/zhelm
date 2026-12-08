@@ -1,9 +1,11 @@
 # ZHelm System Architecture
 
 ## Context
-ZHelm is an original full-scale wearable helmet prop with modular CAD, prototype motorized faceplate concept, ESP32 local controller, lighting, and optional PC/mobile companion. It is not protective equipment.
 
-## Topology
+ZHelm is an original full-scale wearable helmet prop concept with modular CAD, a possible future faceplate mechanism, an ESP32 local-controller direction, noncritical lighting/audio, and an optional PC/mobile companion. It is not protective equipment. The current CAD faceplate is static; the topology below is conceptual and does not represent implemented electronics or firmware.
+
+## Conceptual topology
+
 ```text
 PC / Mobile companion (diagnostics, noncritical configuration)
                     |
@@ -16,35 +18,37 @@ PC / Mobile companion (diagnostics, noncritical configuration)
        |            |         LEDs / audio
        +------------+-------------+
                     |
-          locally gated actuator path
+          locally gated actuator path (future concept)
 
 Independent wearer-local path:
   manual release + motor power isolation
   (not dependent on MCU, app, network, or battery)
 ```
 
-This is conceptual, not an electrical schematic or fabrication instruction.
+This is a conceptual boundary diagram, not an electrical schematic, wiring plan, or fabrication instruction.
 
 ## Trust boundaries
+
 - Physical wearer controls have highest priority.
-- ESP32 coordinates local state but is not a safety-certified controller.
+- ESP32 is a proposed local controller, not a safety-certified controller.
 - Companion is untrusted supervisory software; it cannot force movement or clear interlocks.
-- AI/voice is advisory only.
+- AI/voice is advisory only and must not directly actuate safety-critical functions.
 - Firmware artifacts must be traceable; signed update process is required before OTA is enabled.
 
-## Firmware layers
-Domain states/invariants; application orchestration; hardware abstraction; bounded authenticated communication; safety supervision. Firmware supervision supplements, never replaces, physical isolation/release.
+## Protocol requirements
 
-## Protocol
-Versioned schema, bounded payloads, authentication, authorization, freshness, replay defense, strict enum/range validation, and secret-free logs. No command may force motion, ignore faults, or bypass local controls.
+Any future protocol requires a versioned schema, bounded payloads, authentication, authorization, freshness, replay defense, strict enum/range validation, and secret-free logs. No command may force motion, ignore faults, or bypass local controls.
 
 ## CAD source of truth
-Native parametric source is authoritative. STEP/STL/3MF are derived. Record tool/version, source revision, units, export settings, and checksums.
+
+Native parametric source is authoritative. STEP/STL/3MF are derived. Record tool/version, source revision, units, export settings, and checksums. The current OpenSCAD pipeline produces concept meshes and visualization previews only; it is not a manufacturing release.
 
 ## Failure behavior
-Communication loss, controller reset, watchdog, sensor disagreement, obstruction, invalid position, thermal warning, or abnormal power inhibits powered movement. Manual release remains independent.
+
+Communication loss, controller reset, watchdog, sensor disagreement, obstruction, invalid position, thermal warning, or abnormal power must inhibit any future powered movement. Manual release and local isolation remain independent.
 
 ## Decisions requiring ADR
-CAD tool, mechanical linkage, actuator/sensors, battery/charging architecture, firmware framework, companion transport, and visor material.
+
+Mechanical linkage, actuator/sensors, battery/charging architecture, firmware framework, companion transport, and visor material require engineering analysis and documented decisions before implementation.
 
 Architecture documentation is not a validated design or evidence of safe wearable use.

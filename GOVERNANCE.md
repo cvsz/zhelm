@@ -1,46 +1,38 @@
-# Governance
+# ZHelm Governance
 
-## Scope
+## Authority and scope
 
-This document defines the default governance model for projects created from this template. Generated projects must replace generic ownership and decision guidance with their real maintainers, escalation paths, and operating model.
+ZHelm is governed by the canonical [ZEAZ engineering policy](https://github.com/cvsz/zeaz/blob/main/zeaz.md), repository [AGENTS.md](AGENTS.md), and this project-specific contract. Local rules may be stricter; they must not weaken canonical policy or the product safety boundary.
 
-## Roles
+## Roles and separation of duties
 
-- **Maintainers**: review changes, protect quality/security, manage releases, and maintain repository controls.
-- **Contributors**: propose focused changes through issues and pull requests and follow `CONTRIBUTING.md`.
-- **Security contacts**: receive vulnerability reports through the private path defined in `SECURITY.md`.
-- **Repository administrators**: maintain branch/ruleset, Actions, security-feature, and emergency-access settings.
+- **Maintainer/author:** proposes and implements changes, provides evidence, and owns remediation.
+- **Independent reviewer:** assesses changes without relying on the author's self-attestation; must have eligible repository access and submit an actual review.
+- **Repository administrator:** manages GitHub settings and access through explicitly authorized, auditable changes.
+- **Qualified mechanical/electrical reviewer:** assesses physical design and safety within their competence; CI or software review cannot substitute for this role.
+
+Do not represent an automated check, author self-review, or unavailable/read-only account as independent approval.
 
 ## Change control
 
-Normal changes flow through pull requests with required checks and review. Repository administration controls should be verified with:
+Use focused feature branches and pull requests. Required checks must pass for the exact current head. Keep incomplete changes in draft. Merge, release, deployment, publication, repository-administration changes, permission changes, and security-control exceptions require explicit authorization and the applicable approvals.
 
-```bash
-python3 scripts/github_admin.py --repo OWNER/REPO --verify
-```
-
-A generated repository should not rely on documentation alone to prove that its branch protections or security settings are effective.
-
-## Decisions
-
-Prefer documented, reviewable decisions. Significant architecture, security, compatibility, data, or operational decisions should use an ADR under `docs/adr/`.
-
-Changes affecting public contracts, security boundaries, authentication/authorization, release policy, production infrastructure, or recovery procedures require maintainer review and evidence appropriate to the risk.
-
-## Emergency changes
-
-Emergency changes should use the smallest reversible scope, record the reason and operator, preserve security controls where possible, and be reviewed afterward. Do not normalize routine bypass of required checks or protected-branch controls.
-
-## Conflicts of interest
-
-Reviewers should disclose material conflicts and avoid sole approval when independent review is reasonably available.
+Follow **Inspect → Understand → Plan → Validate → Apply → Test → Verify → Document**. Preserve user changes and prefer the smallest reversible scope.
 
 ## Evidence and readiness
 
-Governance approval, accepted risk, and production readiness are separate concepts. Accepted risk never converts an unverified readiness gate into `VERIFIED`.
+Use the canonical evidence states in [ZEAZ-INTRODUCTION.md](ZEAZ-INTRODUCTION.md): VERIFIED, PARTIALLY VERIFIED, UNVERIFIED, BLOCKED, and NOT APPLICABLE. Keep implementation, verification, deployment, and production readiness distinct. Accepted risk does not convert an unverified gate into VERIFIED.
 
-Use the canonical evidence states in `ZEAZ-INTRODUCTION.md`.
+The 2026-12-08 CAD preview PR #6 was merged at `8da30bd158cb2ffdb14c7fb75c1a5d8d49ecbe6c`. GitHub reports two successful check runs on that merge commit. The PR has no submitted review records; independent review is therefore UNVERIFIED. This is a recorded governance gap and must not be described as an approved independent review.
 
-## Amendments
+## Product safety governance
 
-Governance changes are made by pull request and should explain reason, impact, migration expectations, validation, and rollback.
+ZHelm is a wearable prop concept, not certified PPE. Powered human-worn movement remains BLOCKED pending independent mechanical/electrical review of the exact assembled revision and explicit operator approval. Software, AI, CI, and documentation cannot waive physical safety gates.
+
+## Repository administration
+
+Do not infer effective branch protection, required reviews/checks, Actions permissions, secret scanning, or dependency security settings from workflow files or scripts. Use authenticated provider read-back. Never change access or protection settings without explicit authorization.
+
+## Amendments and exceptions
+
+Governance changes and exceptions require a pull request explaining rationale, scope, impact, duration, compensating controls, validation, owner, and rollback. Do not normalize routine bypass of required checks or independent review.

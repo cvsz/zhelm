@@ -1,46 +1,46 @@
-# Contributing
+# Contributing to ZHelm
 
-Thanks for contributing to projects created from this template.
+Thank you for contributing. ZHelm follows the canonical ZEAZ engineering policy and the repository contract in [AGENTS.md](AGENTS.md).
 
-## Development workflow
+## Required reading
 
-1. Fork or create a feature branch from `main`.
-2. Keep changes focused and reviewable.
-3. Add or update tests for behavior changes.
-4. Run the repository's formatting, linting, test, build, and security checks.
-5. Update documentation and `CHANGELOG.md` when relevant.
-6. Open a pull request and complete the checklist.
+Before making changes, read:
 
-## Branch naming
+1. [Canonical ZEAZ policy](https://github.com/cvsz/zeaz/blob/main/zeaz.md)
+2. [AGENTS.md](AGENTS.md)
+3. [ZEAZ-INTRODUCTION.md](ZEAZ-INTRODUCTION.md)
+4. [README.md](README.md), [SECURITY.md](SECURITY.md), [GOVERNANCE.md](GOVERNANCE.md), and the closest applicable design/engineering documents
+5. Applicable nested instructions and task-specific playbooks
 
-Use concise prefixes such as `feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `test/`, or `security/`.
+## Change lifecycle
 
-## Commit guidance
+Follow **Inspect → Understand → Plan → Validate → Apply → Test → Verify → Document**.
 
-Prefer Conventional Commits, for example:
+1. Inspect the exact base/head, working tree, instructions, existing behavior, and relevant tests.
+2. Identify root cause, scope, assumptions, risks, approvals, and rollback.
+3. Create a focused feature branch from the current `main`.
+4. Preserve unrelated user changes; do not create unnecessary worktrees or rewrite history.
+5. Make the smallest safe change and add/update tests for behavior changes.
+6. Run applicable formatting, lint, validation, tests, security checks, and documentation/link checks.
+7. Verify the exact commit/PR head; do not reuse results from an older SHA.
+8. Update relevant docs and [CHANGELOG.md](CHANGELOG.md).
 
-- `feat: add project scaffolding`
-- `fix: handle empty configuration`
-- `security: harden token validation`
-- `docs: update deployment guide`
+## Branches and commits
 
-## Pull requests
+Use concise prefixes: `feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `test/`, or `security/`. Prefer Conventional Commits. Do not claim a commit is cryptographically signed unless the signature is verified.
 
-Pull requests should explain the problem, implementation, testing, security impact, compatibility impact, and rollback plan where applicable. Do not bypass quality or security checks to make a pull request green.
+## Pull requests and approvals
 
-## Security
+PRs must describe context, scope, implementation, tests, security/safety impact, compatibility, evidence, known limitations, and rollback. Keep incomplete work in draft. Required checks must pass for the exact PR head.
 
-Do not report exploitable vulnerabilities in public issues. Follow `SECURITY.md`.
+Independent review must be performed by a genuinely independent eligible reviewer. An author self-review, an automation check, or an unavailable/read-only account is not independent approval. Do not merge, publish, deploy, change repository administration, or bypass required controls without explicit authorization and applicable approvals.
 
+## ZHelm-specific safety constraints
 
-## Repository validation
+ZHelm is a concept wearable prop, not certified PPE. The current faceplate CAD is static. Manual removal and local motor isolation must remain independent of software and power. Powered mechanism work is unoccupied-fixture only until independent mechanical/electrical review and explicit approval permit otherwise. No automatic closure while worn; no AI, voice, network, or companion override of local interlocks.
 
-Before opening or updating a pull request, run the repository validator when your change affects template structure or documentation:
+## Validation
 
-```bash
-make validate-template
-```
+Run the repository's documented checks for the affected scope. For CAD changes, use the renderer and validator/test commands documented in [cad/README.md](cad/README.md) and the CI workflow. A successful CAD export verifies parsing/export only, not fit, manufacturing suitability, or physical safety.
 
-Do not merge from an older green commit after the PR head changes. Required checks must pass for the current exact head.
-
-Repository-administration changes require an authenticated admin identity and read-back verification with `scripts/github_admin.py --verify`; configuration intent alone is not evidence.
+Repository-administration changes require an authorized admin identity and authenticated read-back verification. Configuration intent alone is not evidence.
