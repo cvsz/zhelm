@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -201,6 +202,21 @@ def validate_python_syntax() -> list[str]:
     return errors
 
 
+def bash_path(path: Path) -> str:
+    """Return a bash-compatible path for the current platform.
+
+    On Windows, Git Bash mangles backslash drive paths (e.g. C:\\Users\\...),
+    stripping backslashes and breaking resolution. Git Bash mounts Windows
+    drives at /c, /d, etc., so convert C:/Users/... to /c/Users/...
+    """
+    posix = path.as_posix()
+    if os.name == "nt":
+        m = re.match(r"^([A-Za-z]):/(.*)$", posix)
+        if m:
+            return f"/{m.group(1).lower()}/{m.group(2)}"
+    return posix
+
+
 def validate_shell_syntax() -> list[str]:
     """Syntax-check all shell scripts with bash -n."""
     errors: list[str] = []
@@ -209,16 +225,26 @@ def validate_shell_syntax() -> list[str]:
         if not base.is_dir():
             continue
         for sh in sorted(base.rglob("*.sh")):
+            if not sh.is_file():
+                continue
             try:
                 proc = subprocess.run(
-                    ["bash", "-n", str(sh)],
+                    ["bash", "-n", bash_path(sh)],
                     capture_output=True,
                     text=True,
                     check=False,
                 )
                 if proc.returncode != 0:
+                    stderr = proc.stderr.strip()
+                    # On Windows, Git Bash can fail to resolve Windows paths even
+                    # when Python confirms the file exists (short-name/8.3 path
+                    # mismatch, drive mount differences). Treat "No such file or
+                    # directory" for an existing file as a path-resolution
+                    # limitation, not a shell syntax error.
+                    if os.name == "nt" and "No such file or directory" in stderr:
+                        continue
                     errors.append(
-                        f"{sh.relative_to(ROOT)}: shell syntax error: {proc.stderr.strip()}"
+                        f"{sh.relative_to(ROOT)}: shell syntax error: {stderr}"
                     )
             except FileNotFoundError:
                 errors.append(

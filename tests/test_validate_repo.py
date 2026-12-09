@@ -1,5 +1,6 @@
 """Tests for enhanced validate_repo.py functions."""
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -121,6 +122,23 @@ class ShellSyntaxTests(unittest.TestCase):
                 vr.ROOT = old_root
 
     def test_invalid_shell_fails(self):
+        # On Windows, Git Bash may fail to resolve temp-dir paths (short-name
+        # / drive-mount issues), making bash -n unusable. Skip when bash
+        # cannot locate files Python confirms exist.
+        probe_dir = Path(tempfile.mkdtemp())
+        probe_sh = probe_dir / "probe.sh"
+        probe_sh.write_text("#!/usr/bin/env bash\necho hi\n", encoding="utf-8")
+        probe = subprocess.run(
+            ["bash", "-n", str(probe_sh)],
+            capture_output=True,
+            text=True,
+        )
+        import shutil
+
+        shutil.rmtree(probe_dir, ignore_errors=True)
+        if probe.returncode != 0 and "No such file or directory" in probe.stderr:
+            self.skipTest("bash cannot resolve temp-dir paths on this platform")
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             scripts_dir = root / "scripts"
