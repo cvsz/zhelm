@@ -1,25 +1,26 @@
-# ADR 0000: Decision title
+# ADR 0000: Template ADR placeholder — superseded
 
-- Status: Proposed
-- Date: YYYY-MM-DD
-- Owners: @owner
+- Status: Superseded
+- Date: 2026-12-08
+- Owners: @cvsz
 
 ## Context
 
-Describe the problem, constraints, relevant history, and forces affecting the decision.
+This file was a template placeholder carried over from ztemplate. It was never instantiated as a real architecture decision record. All substantive architecture decisions for ZHelm are captured in ADR 0001 (Product and Control Boundaries) and ADR 0002 (Initial Parametric CAD Authoring Tool).
 
 ## Decision
 
-State the decision clearly.
+Retain this file as an archived placeholder. Do not use it for new decisions. New ADRs should be numbered sequentially after ADR 0002 and follow the template structure previously defined here (Context, Decision, Alternatives considered, Consequences, Validation).
 
 ## Alternatives considered
 
-Describe meaningful alternatives and why they were not selected.
+- Replace this file with a new real ADR: rejected, because no decision remains undocumented that this placeholder was intended to capture.
+- Delete this file: rejected, because preserving the ADR numbering sequence avoids confusion with referenced ADR numbers.
 
 ## Consequences
 
-List positive, negative, operational, security, cost, and compatibility consequences.
+ADR 0000 carries no architectural weight. ADR 0001 and ADR 0002 are the authoritative decision records for this repository.
 
 ## Validation
 
-Describe how the decision will be validated and what evidence would trigger reconsideration.
+This file requires no validation; it is a documentation placeholder only.
