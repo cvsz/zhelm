@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Dependency-free structural checks for ZHelm's OpenSCAD concept source."""
 from __future__ import annotations
 

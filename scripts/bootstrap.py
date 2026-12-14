@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Initialize a repository created from ztemplate. Python 3.10+, stdlib only."""
 
 import argparse

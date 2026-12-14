@@ -1,12 +1,7 @@
-# Electronics: Schematics
+# Electronics — schematics
 
-**Status: NOT STARTED — pending safety review.**
+Electrical schematics for the ESP32 local controller, sensors, indicators, and actuator inhibit circuitry.
 
-No schematics exist in this directory. Per `docs/ELECTRICAL-ENGINEERING.md`, no circuit, component rating, battery pack, or wiring topology is approved by current documentation. Implementation requires:
+## Status
 
-1. Reviewed schematics for all functional blocks.
-2. Qualified electrical design review including battery protection and charging.
-3. Independent mechanical/electrical safety review.
-4. Explicit operator approval before any powered human-worn trial.
-
-This directory remains empty until approved schematics are added. Do not treat the empty directory or this README as approved schematics.
+Not designed or validated. No schematic files exist in this repository. ROADMAP M4 is not complete.

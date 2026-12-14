@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Safely propose allowlisted upstream template updates without overwriting local edits."""
 
 import argparse

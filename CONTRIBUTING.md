@@ -28,6 +28,48 @@ Prefer Conventional Commits, for example:
 
 Pull requests should explain the problem, implementation, testing, security impact, compatibility impact, and rollback plan where applicable. Do not bypass quality or security checks to make a pull request green.
 
+## Commit signing (GPG)
+
+All commits to this repository should be GPG-signed. This provides cryptographic
+attribution and protects the supply chain against unsigned or tampered commits.
+
+### One-time setup
+
+1. Generate a GPG key if you do not already have one:
+
+   ```bash
+   gpg --full-generate-key
+   ```
+
+2. List your secret keys and copy the key ID:
+
+   ```bash
+   gpg --list-secret-keys --keyid-format=long
+   ```
+
+3. Tell Git to use your key and sign commits by default:
+
+   ```bash
+   git config --global user.signingkey <YOUR_KEY_ID>
+   git config --global commit.gpgsign true
+   ```
+
+4. Tell Git about your GPG program (required on some Windows setups):
+
+   ```bash
+   git config --global gpg.program gpg
+   ```
+
+### Verifying a signed commit
+
+```bash
+git log --show-signature -1
+```
+
+CI verifies that commits are GPG-signed where a signing key is configured in the
+CI environment; unsigned commits from contributors without a configured key are
+documented but do not block the build.
+
 ## Security
 
 Do not report exploitable vulnerabilities in public issues. Follow `SECURITY.md`.

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Validate ztemplate structure, local Markdown links, syntax, and security."""
 
 from __future__ import annotations

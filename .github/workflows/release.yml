@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            python_cmd: python3
+            shell: bash
+          - os: windows-latest
+            python_cmd: python
+            shell: pwsh
+          - os: macos-latest
+            python_cmd: python3
+            shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python_cmd }}
+        uses: actions/setup-python@f453421d1d0b65dfb7441d96e6ecc1482442eef7 # v5
+        with:
+          python-version: "3.14"
+
+      - name: Validate repository before release
+        run: ${{ matrix.python_cmd }} scripts/validate_repo.py
+        shell: ${{ matrix.shell }}
+
+      - name: Run test suite
+        run: ${{ matrix.python_cmd }} -m unittest discover -s tests -v
+        shell: ${{ matrix.shell }}
+
+      - name: Validate CAD source
+        run: ${{ matrix.python_cmd }} scripts/validate_cad.py
+        shell: ${{ matrix.shell }}
+
+      - name: Render CAD previews (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: ${{ matrix.shell }}
+        run: bash scripts/render_cad.sh /tmp/zhelm-cad-preview
+
+      - name: Upload CAD previews as release assets
+        if: runner.os == 'ubuntu-latest'
+        uses: actions/upload-release-asset@a582e265c0702e3438d7d2e50d4cee08f947d6da # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: /tmp/zhelm-cad-preview/manifest.json
+          asset_name: zhelm-cad-manifest-${{ github.ref_name }}.json
+          asset_content_type: application/json
+
+      - name: Create GitHub release
+        if: runner.os == 'ubuntu-latest'
+        uses: softprops/action-gh-release@de2c0eb89ae20979017545986e096845a6eb41a7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true

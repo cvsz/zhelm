@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Configure and verify GitHub repository administration gates for ztemplate.
 
 Dry-run is the default. Use --apply only with an authenticated gh CLI identity

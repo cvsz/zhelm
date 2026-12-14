@@ -1,5 +1,6 @@
 # Production-Grade Python Runtime Dockerfile
-FROM python:3.15-alpine AS runtime
+# Python version tracks pyproject.toml requires-python (>=3.10).
+FROM python:3.14-slim AS runtime
 
 LABEL maintainer="ZHelm maintainers"
 LABEL description="ZHelm wearable prop repository baseline container"
@@ -19,5 +20,5 @@ USER appuser
 
 ENV PYTHONUNBUFFERED=1
 
-# Default validation command
-CMD ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
+# Default validation command (use `python` for Windows compatibility).
+CMD ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]

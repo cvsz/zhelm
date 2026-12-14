@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -14,28 +15,58 @@ concurrency:
 
 jobs:
   repository-baseline:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            python_cmd: python3
+            shell: bash
+          - os: windows-latest
+            python_cmd: python
+            shell: pwsh
+          - os: macos-latest
+            python_cmd: python3
+            shell: bash
+
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Set up Python ${{ matrix.python_cmd }}
+        uses: actions/setup-python@f453421d1d0b65dfb7441d96e6ecc1482442eef7 # v5
+        with:
+          python-version: "3.14"
+
       - name: Validate repository structure and Markdown links
-        run: python3 scripts/validate_repo.py
+        run: ${{ matrix.python_cmd }} scripts/validate_repo.py
+        shell: ${{ matrix.shell }}
 
       - name: Exercise startup bootstrap tests
-        run: python3 -m unittest discover -s tests -v
+        run: ${{ matrix.python_cmd }} -m unittest discover -s tests -v
+        shell: ${{ matrix.shell }}
 
       - name: Validate parametric CAD source
-        run: python3 scripts/validate_cad.py
+        run: ${{ matrix.python_cmd }} scripts/validate_cad.py
+        shell: ${{ matrix.shell }}
 
       - name: Exercise CAD source regression tests
-        run: python3 -m unittest discover -s tests -p 'test_cad_source.py' -v
+        run: ${{ matrix.python_cmd }} -m unittest discover -s tests -p 'test_cad_source.py' -v
+        shell: ${{ matrix.shell }}
 
-      - name: Validate CAD renderer shell syntax
+      - name: Validate CAD renderer shell syntax (bash/sh only)
+        if: matrix.shell == 'bash'
         run: bash -n scripts/render_cad.sh
 
-      - name: Install OpenSCAD and headless display support
+      - name: Validate rollout shell syntax (bash/sh only)
+        if: matrix.shell == 'bash'
+        run: bash -n scripts/rollout-independent-review.sh
+
+      - name: Install OpenSCAD and headless display support (Linux)
+        if: runner.os == 'Linux'
         shell: bash
         run: |
           set -euo pipefail
@@ -44,30 +75,58 @@ jobs:
           openscad --version
           xvfb-run --help >/dev/null
 
-      - name: Render ten assembled, exploded, and orthographic CAD exports plus manifest
+      - name: Install OpenSCAD (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install openscad
+          openscad --version
+
+      - name: Install OpenSCAD (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command openscad -ErrorAction SilentlyContinue)) {
+            Write-Host "OpenSCAD not found on PATH; CAD render step will be skipped on Windows."
+            exit 0
+          }
+          openscad --version
+
+      - name: Render ten assembled, exploded, and orthographic CAD exports plus manifest (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: ${{ matrix.shell }}
         run: bash scripts/render_cad.sh /tmp/zhelm-cad-preview
 
       - name: Upload CAD concept previews and render manifest
+        if: runner.os != 'Windows'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: zhelm-cad-previews-${{ github.sha }}
+          name: zhelm-cad-previews-${{ github.sha }}-${{ runner.os }}
           path: /tmp/zhelm-cad-preview/
           if-no-files-found: error
           retention-days: 7
 
       - name: Check for common secret file names
-        shell: bash
+        shell: ${{ matrix.shell }}
         run: |
-          set -euo pipefail
           if git ls-files | grep -E '(^|/)(\.env|id_rsa|id_ed25519|.*\.pem|.*\.key)$' | grep -v '^\.env\.example$'; then
             echo 'Potential secret-bearing file is tracked.'
             exit 1
           fi
 
-      - name: Validate rollout shell syntax
-        run: bash -n scripts/rollout-independent-review.sh
-
       - name: Validate YAML syntax
         shell: bash
         run: |
           ruby -e 'require "yaml"; Dir.glob(".github/**/*.{yml,yaml}").each { |f| YAML.load_file(f); puts "ok #{f}" }'
+
+      - name: Report GPG commit signing status (best effort)
+        shell: bash
+        run: |
+          if command -v gpg >/dev/null 2>&1; then
+            echo "GPG is available; checking commit signatures..."
+            git log --show-signature -1 2>&1 || true
+          else
+            echo "GPG not available in CI; skipping commit signature check."
+          fi

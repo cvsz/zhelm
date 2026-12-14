@@ -1,0 +1,57 @@
+# ZHelm pre-commit configuration.
+# Runs on every commit to keep formatting, lint, and validation consistent
+# across Linux, macOS, and Windows developer environments.
+#
+# Install:  pre-commit install
+# Run:      pre-commit run --all-files
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-ast
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  - repo: https://github.com/psf/black
+    rev: 24.10.0
+    hooks:
+      - id: black
+        args: ["--line-length", "100"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.0
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.3.0
+    hooks:
+      - id: codespell
+        args: ["--skip", ".git,__pycache__,*.pyc"]
+
+  - repo: local
+    hooks:
+      - id: validate-repo
+        name: validate repository structure and security
+        entry: python scripts/validate_repo.py
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: validate-cad
+        name: validate CAD source structure
+        entry: python scripts/validate_cad.py
+        language: system
+        types: [python]
+        pass_filenames: false

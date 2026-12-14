@@ -1,12 +1,11 @@
-# Companion: Shared Code
+# Companion — shared library
 
-**Status: NOT STARTED — pending safety review.**
+Shared protocol types, pairing helpers, and event-history models used by desktop and mobile clients.
 
-No shared companion code exists in this directory. Per `docs/COMPANION-ARCHITECTURE.md`, shared code would handle protocol framing, authentication, pairing, and event history for companion clients. It must remain supervisory only — no safety-critical actuation authority. Implementation requires:
+## Safety boundary
 
-1. Reviewed shared protocol and authentication design.
-2. Verified no safety-critical override path.
-3. Independent safety review.
-4. Explicit operator approval before any powered human-worn trial.
+The shared library must never implement safety-critical actuation or local interlock override.
 
-This directory remains empty until an approved shared implementation is added. Do not treat the empty directory or this README as implemented code.
+## Status
+
+Not implemented. No companion application source exists in this repository. ROADMAP M6 is not complete.

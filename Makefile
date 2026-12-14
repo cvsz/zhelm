@@ -487,7 +487,8 @@ hooks: pre-commit ## Alias for pre-commit
 deps: ## Install/update Python development dependencies
 	@printf '$(BLUE)==> Installing development dependencies...$(RESET)\n'
 	@$(PYTHON) -m pip install --upgrade pip
-	@$(PYTHON) -m pip install black ruff mypy pytest pytest-cov shellcheck pygments codespell
+	@$(PYTHON) -m pip install black ruff mypy pytest pytest-cov pygments codespell
+	@if command -v apt-get >/dev/null 2>&1; then sudo apt-get install -y shellcheck; elif command -v brew >/dev/null 2>&1; then brew install shellcheck; elif command -v choco >/dev/null 2>&1; then choco install -y shellcheck; elif command -v scoop >/dev/null 2>&1; then scoop install shellcheck; else printf '$(YELLOW)No supported system package manager found; skipping shellcheck binary install$(RESET)\n'; fi
 	@printf '$(GREEN)Dependencies installed$(RESET)\n'
 
 .PHONY: deps-audit
