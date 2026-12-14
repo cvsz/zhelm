@@ -12,10 +12,13 @@
 
 set -euo pipefail
 
+ORIGINAL_DIR="$(pwd)"
+SCRIPT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
 TEST_MODE="${1:-}"
 
-WORKFLOW_SRC=".github/workflows/automated-audit-review-approve.yml"
-SCRIPT_SRC=".github/scripts/post-review-comment.sh"
+WORKFLOW_SRC="$SCRIPT_ROOT/.github/workflows/automated-audit-review-approve.yml"
+SCRIPT_SRC="$SCRIPT_ROOT/.github/scripts/post-review-comment.sh"
 
 # Get policedbc PAT from credential store
 POLIEDBC_PAT="$(printf 'protocol=https\nhost=github.com\nusername=policedbc\n' | git credential fill 2>/dev/null | grep '^password=' | cut -d= -f2-)"
@@ -24,6 +27,12 @@ if [ -z "$POLIEDBC_PAT" ]; then
   exit 1
 fi
 
+if [ -z "${GPG_PASSPHRASE:-}" ]; then
+  echo "ERROR: GPG_PASSPHRASE environment variable is required for signed commits"
+  exit 1
+fi
+
+DEPLOY_DIR="${TMPDIR:-${TEMP:-/tmp}}/opencode/deploy"
 echo "============================================================"
 echo "DEPLOY: Auto Audit + Review + Approve workflow to all cvsz repos"
 echo "Date: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
@@ -51,7 +60,7 @@ while IFS= read -r repo; do
   echo ""
   echo "[$COUNT/$TOTAL] Deploying to $repo ..."
 
-  WORKDIR="/tmp/opencode/deploy-$(echo "$repo" | tr '/' '_')"
+  WORKDIR="$DEPLOY_DIR/deploy-$(echo "$repo" | tr '/' '_')"
   rm -rf "$WORKDIR"
   mkdir -p "$WORKDIR"
 
@@ -63,17 +72,17 @@ while IFS= read -r repo; do
   fi
   cd "$WORKDIR"
 
-  # Copy workflow file and script
+  # Copy workflow file and script from the source repo
   mkdir -p .github/workflows .github/scripts
-  cp "/mnt/d/data/camfrog-autodj/$WORKFLOW_SRC" .github/workflows/
-  cp "/mnt/d/data/camfrog-autodj/$SCRIPT_SRC" .github/scripts/
+  cp "$WORKFLOW_SRC" .github/workflows/
+  cp "$SCRIPT_SRC" .github/scripts/
   chmod +x .github/scripts/post-review-comment.sh
 
   # Set POLIEDBC_PAT secret
   echo "$POLIEDBC_PAT" | gh secret set POLIEDBC_PAT --repo "$repo" >/dev/null 2>&1 || {
     echo "  ❌ Failed to set POLIEDBC_PAT secret"
     FAILED=$((FAILED + 1))
-    cd /mnt/d/data/camfrog-autodj
+    cd "$ORIGINAL_DIR"
     continue
   }
   echo "  ✅ POLIEDBC_PAT secret set"
@@ -81,10 +90,9 @@ while IFS= read -r repo; do
   # Commit and push
   git config user.name "cvsz"
   git config user.email "cvsz@seaza.com"
-  export GPG_PASSPHRASE=@@@Zz112233
   git add .github/workflows/automated-audit-review-approve.yml .github/scripts/post-review-comment.sh
   if ! git diff --cached --quiet; then
-    git -c gpg.program=/home/cvsz/.local/bin/gpg-loopback.sh commit -m "feat: add auto audit/review/approve workflow (policedbc)
+    git -c gpg.program="$SCRIPT_ROOT/.github/scripts/gpg-loopback.sh" commit -m "feat: add auto audit/review/approve workflow (policedbc)
 
 - Add automated audit, review, and approve workflow
 - policedbc service account reviews PRs
@@ -93,7 +101,7 @@ while IFS= read -r repo; do
     git push origin HEAD 2>/dev/null || {
       echo "  ❌ Push failed"
       FAILED=$((FAILED + 1))
-      cd /mnt/d/data/camfrog-autodj
+      cd "$ORIGINAL_DIR"
       continue
     }
     echo "  ✅ Workflow deployed and pushed"
@@ -108,10 +116,10 @@ while IFS= read -r repo; do
     git checkout -b "$TEST_BRANCH" >/dev/null 2>&1
     echo "# Test Auto-Approve" > TEST_AUTO_APPROVE.md
     git add TEST_AUTO_APPROVE.md
-    git -c gpg.program=/home/cvsz/.local/bin/gpg-loopback.sh commit -m "test: auto-approve workflow trigger" >/dev/null 2>&1
+    git -c gpg.program="$SCRIPT_ROOT/.github/scripts/gpg-loopback.sh" commit -m "test: auto-approve workflow trigger" >/dev/null 2>&1
     git push origin "$TEST_BRANCH" >/dev/null 2>&1 || {
       echo "  ⚠️  Test PR push failed (may need manual test)"
-      cd /mnt/d/data/camfrog-autodj
+      cd "$ORIGINAL_DIR"
       continue
     }
     gh pr create --title "test: auto-approve workflow" --body "ทดสอบ workflow อัตโนมัติ — policedbc" --base main --head "$TEST_BRANCH" --repo "$repo" >/dev/null 2>&1 || {
@@ -121,7 +129,7 @@ while IFS= read -r repo; do
   fi
 
   PASSED=$((PASSED + 1))
-  cd /mnt/d/data/camfrog-autodj
+  cd "$ORIGINAL_DIR"
 done <<< "$REPO_LIST"
 
 echo ""

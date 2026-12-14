@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-readonly REPO_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
+readonly SCRIPT_DIR
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+readonly REPO_ROOT
+REPO_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 readonly SOURCE="${REPO_ROOT}/cad/zhelm.scad"
 readonly OUTPUT_DIR="${1:-${TMPDIR:-/tmp}/zhelm-cad-preview}"
 
@@ -25,7 +27,8 @@ else
 fi
 
 mkdir -p -- "$OUTPUT_DIR"
-readonly OPENSCAD_VERSION="$("${OPENSCAD_CMD[@]}" --version 2>&1 | tail -n 1)"
+readonly OPENSCAD_VERSION
+OPENSCAD_VERSION="$("${OPENSCAD_CMD[@]}" --version 2>&1 | tail -n 1)"
 printf 'OpenSCAD: %s\n' "$OPENSCAD_VERSION"
 
 for mode in assembled exploded; do

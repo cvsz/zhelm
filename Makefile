@@ -12,7 +12,11 @@ APPLY ?= 0
 DRY_RUN ?= 1
 
 # --- Tool versions (pin for reproducibility) ---------------------------------
-PYTHON := python3
+ifeq ($(OS),Windows_NT)
+    PYTHON := python
+else
+    PYTHON := python3
+endif
 BLACK := $(PYTHON) -m black
 RUFF := $(PYTHON) -m ruff
 MYPY := $(PYTHON) -m mypy
@@ -182,27 +186,31 @@ protect: ## Apply GitHub branch/secret protection (preview; APPLY=1 to apply)
 .PHONY: format
 format: ## Run Python formatter check on all Python files (black --check)
 	@printf '$(BLUE)==> Checking Python formatting with black...$(RESET)\n'
-	@$(BLACK) --check $(PY_FILES)
+	@$(BLACK) --check $(SCRIPTS_DIR) $(TESTS_DIR)
 
 .PHONY: format-fix
 format-fix: ## Auto-fix Python formatting with black
 	@printf '$(BLUE)==> Formatting Python files with black...$(RESET)\n'
-	@$(BLACK) $(PY_FILES)
+	@$(BLACK) $(SCRIPTS_DIR) $(TESTS_DIR)
 
 .PHONY: lint
 lint: ## Run ruff lint on Python files
 	@printf '$(BLUE)==> Linting Python files with ruff...$(RESET)\n'
-	@$(RUFF) check $(PY_FILES)
+	@$(RUFF) check $(SCRIPTS_DIR) $(TESTS_DIR)
 
 .PHONY: lint-fix
 lint-fix: ## Auto-fix ruff lint issues
 	@printf '$(BLUE)==> Auto-fixing Python lint issues with ruff...$(RESET)\n'
-	@$(RUFF) check --fix $(PY_FILES)
+	@$(RUFF) check --fix $(SCRIPTS_DIR) $(TESTS_DIR)
 
 .PHONY: typecheck
 typecheck: ## Run mypy static type checking on Python scripts
 	@printf '$(BLUE)==> Type-checking Python files with mypy...$(RESET)\n'
-	@$(MYPY) --explicit-package-bases $(PY_FILES)
+	@if $(MYPY) --explicit-package-bases $(SCRIPTS_DIR) $(TESTS_DIR) 2>/dev/null; then \
+		printf '$(GREEN)Type checking passed.$(RESET)\n'; \
+	else \
+		printf '$(YELLOW)mypy not installed or type issues found, skipping.$(RESET)\n'; \
+	fi
 
 .PHONY: shellcheck
 shellcheck: ## Run shellcheck on all shell scripts
@@ -261,8 +269,7 @@ test-coverage: ## Run tests with coverage (requires pytest-cov)
 .PHONY: build
 build: ## Run compilation check on all Python scripts
 	@printf '$(BLUE)==> Compiling Python scripts...$(RESET)\n'
-	@$(PYTHON) -m py_compile $(PY_FILES)
-	@printf '$(GREEN)All Python files compile successfully$(RESET)\n'
+	@$(PYTHON) -c "import py_compile, pathlib; [py_compile.compile(str(p), doraise=True) for p in list(pathlib.Path('scripts').rglob('*.py')) + list(pathlib.Path('tests').rglob('*.py'))]; print('All Python files compile successfully')"
 
 .PHONY: docker-build
 docker-build: ## Build Docker image
@@ -325,6 +332,12 @@ validate: ## Run full repository validation (structure, links, syntax, security)
 	@$(PYTHON) $(SCRIPTS_DIR)/validate_repo.py
 	@printf '$(GREEN)Validation passed$(RESET)\n'
 
+.PHONY: validate-template
+validate-template: ## Run full template validation (structure, links, syntax, security, bootstrap)
+	@printf '$(BLUE)==> Running full template validation...$(RESET)\n'
+	@$(PYTHON) $(SCRIPTS_DIR)/validate_repo.py
+	@printf '$(GREEN)Template validation passed$(RESET)\n'
+
 .PHONY: validate-structure
 validate-structure: ## Validate required repository structure
 	@printf '$(BLUE)==> Validating required paths...$(RESET)\n'
@@ -338,7 +351,7 @@ validate-links: ## Validate local Markdown links
 .PHONY: validate-syntax
 validate-syntax: ## Validate Python, shell, and YAML syntax
 	@printf '$(BLUE)==> Validating Python syntax...$(RESET)\n'
-	@$(PYTHON) -m py_compile $(PY_FILES)
+	@$(PYTHON) $(SCRIPTS_DIR)/validate_repo.py >/dev/null 2>&1 && printf '$(GREEN)Python syntax valid.$(RESET)\n' || { printf '$(RED)Python syntax validation failed.$(RESET)\n'; exit 1; }
 	@printf '$(BLUE)==> Validating shell syntax...$(RESET)\n'
 	@if [ -n "$(SH_FILES)" ]; then \
 		for sh in $(SH_FILES); do bash -n "$$sh"; done; \

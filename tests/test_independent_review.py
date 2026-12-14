@@ -69,6 +69,7 @@ class IndependentReviewWorkflowTests(unittest.TestCase):
             ["bash", "-c", f"test -f {script}"],
             capture_output=True,
             text=True,
+            check=False,
         )
         if probe.returncode != 0:
             self.skipTest(f"bash cannot resolve script path on this platform: {probe.stderr.strip()}")

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhelm"
+version = "0.1.0"
+description = "Original full-scale wearable futuristic helmet prop: modular parametric CAD, motorized faceplate prototype, ESP32 local control, optional PC/mobile companion"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "cvsz", email = "seaza@msn.com" }]
+license = { text = "MIT" }
+keywords = ["helmet", "wearable", "prop", "cad", "esp32", "safety"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Topic :: Artistic Software",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+validate-repo = "scripts.validate_repo:main"
+validate-cad = "scripts.validate_cad:main"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "Q", "S", "W"]
+ignore = ["E501", "S310", "S603", "S607"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

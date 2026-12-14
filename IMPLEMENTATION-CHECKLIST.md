@@ -7,7 +7,7 @@ Use this checklist after creating a repository from `ztemplate`, or as an audit 
 - [ ] Create the new repository with **Use this template** when independent history is desired.
 - [ ] Preview and apply `scripts/bootstrap.py` with the actual name, owner, code owner, and description.
 - [ ] Review the changed identity/ownership files and commit `.ztemplate-initialized.json` as nonsecret setup evidence.
-- [ ] Run `make validate-template`.
+- [x] Run `make validate-template`.
 - [ ] Choose a project profile in `docs/profiles.md` and record non-goals.
 - [ ] Confirm README and ABOUT describe the real project.
 

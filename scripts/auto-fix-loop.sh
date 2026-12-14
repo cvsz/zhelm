@@ -12,12 +12,17 @@
 
 set -euo pipefail
 
+ORIGINAL_DIR="$(pwd)"
+
 MAX_ITER="${1:-3}"
 shift || true
 REPOS_FILTER="${*:-}"
 
-AUDIT_SCRIPT="$(dirname "$0")/audit-repo.sh"
-LOOP_LOG="/tmp/opencode/auto-fix-loop-$(date +%s).log"
+SCRIPT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+AUDIT_SCRIPT="$SCRIPT_ROOT/scripts/audit-repo.sh"
+LOOP_DIR="${TMPDIR:-${TEMP:-/tmp}}/opencode"
+LOOP_LOG="$LOOP_DIR/auto-fix-loop-$(date +%s).log"
+mkdir -p "$LOOP_DIR"
 
 echo "============================================================"
 echo "AUTO-FIX LOOP: ตรวจ → เรียนรู้ → แก้ไข → ตรวจซ้ำ"
@@ -54,8 +59,8 @@ while [ "$ITER" -le "$MAX_ITER" ] && [ "$ALL_CLEAN" -eq 0 ]; do
     [ -z "$repo" ] && continue
 
     echo "--- Auditing $repo ..."
-    WORKDIR="/tmp/opencode/autofix-$(echo "$repo" | tr '/' '_')"
-    OUT_FILE="/tmp/opencode/autofix-out-$(echo "$repo" | tr '/' '_').txt"
+    WORKDIR="$LOOP_DIR/autofix-$(echo "$repo" | tr '/' '_')"
+    OUT_FILE="$LOOP_DIR/autofix-out-$(echo "$repo" | tr '/' '_').txt"
 
     if "$AUDIT_SCRIPT" "$repo" "$WORKDIR" > "$OUT_FILE" 2>&1; then
       echo "  ✅ PASSED"
@@ -161,18 +166,21 @@ print('\n'.join(bad))
 
     # ---- Commit fixes if any ----
     if ! git diff --quiet || ! git diff --cached --quiet; then
+      if [ -z "${GPG_PASSPHRASE:-}" ]; then
+        echo "  ❌ GPG_PASSPHRASE not set; cannot sign commit" >&2
+        continue
+      fi
       git config user.name "cvsz"
       git config user.email "cvsz@seaza.com"
-      export GPG_PASSPHRASE=@@@Zz112233
       git add -A
-      git -c gpg.program=/home/cvsz/.local/bin/gpg-loopback.sh commit -m "fix: auto-fix loop — remove tracked secrets, add .gitignore" >/dev/null 2>&1
-      git push origin HEAD 2>/dev/null && echo "  ✅ Commit & push แล้ว" || echo "  ⚠️  Commit สำเร็จแต่ push ไม่สำเร็จ (อาจเป็น protected branch)"
+      git -c gpg.program="$SCRIPT_ROOT/.github/scripts/gpg-loopback.sh" commit -m "fix: auto-fix loop — remove tracked secrets, add .gitignore" >/dev/null 2>&1
+      git push origin HEAD 2>/dev/null && echo "  ✅ Commit & pushed" || echo "  ⚠️  Commit succeeded but push failed (may be protected branch)"
       FIXED_ANY=1
     else
       echo "  ℹ️  ไม่มีไฟล์ให้แก้ไขอัตโนมัติ (ต้องแก้ด้วยมือ)"
     fi
 
-    cd /mnt/d/data/camfrog-autodj || exit 1
+    cd "$ORIGINAL_DIR" || exit 1
   done
 
   if [ "$FIXED_ANY" -eq 0 ]; then

@@ -10,6 +10,7 @@
 set -euo pipefail
 
 MAX_REPOS="${1:-}"
+SCRIPT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 # Only list public repos owned by the user (not forks, not private)
 REPO_LIST="$(gh api user/repos --jq '.[] | select(.fork == false and .private == false) | .full_name' 2>/dev/null || true)"
 
@@ -19,8 +20,9 @@ if [ -z "$REPO_LIST" ]; then
 fi
 
 TOTAL=$(echo "$REPO_LIST" | wc -l)
-SUMMARY="/tmp/opencode/audit-all-summary.txt"
-mkdir -p /tmp/opencode
+AUDIT_DIR="${TMPDIR:-${TEMP:-/tmp}}/opencode/audit"
+SUMMARY="$AUDIT_DIR/audit-all-summary.txt"
+mkdir -p "$AUDIT_DIR"
 
 echo "============================================================" | tee "$SUMMARY"
 echo "BATCH AUDIT: All repos under cvsz" | tee -a "$SUMMARY"
@@ -44,8 +46,9 @@ while IFS= read -r repo; do
   echo ""
   echo "[$COUNT/$TOTAL] Auditing $repo ..."
 
-  WORKDIR="/tmp/opencode/audit-$(echo "$repo" | tr '/' '_')"
-  if ./scripts/audit-repo.sh "$repo" "$WORKDIR" > /tmp/opencode/audit-stdout.txt 2>&1; then
+  WORKDIR="$AUDIT_DIR/audit-$(echo "$repo" | tr '/' '_')"
+  STDOUT_FILE="$AUDIT_DIR/audit-stdout-$(echo "$repo" | tr '/' '_').txt"
+  if "$SCRIPT_ROOT/scripts/audit-repo.sh" "$repo" "$WORKDIR" > "$STDOUT_FILE" 2>&1; then
     RESULT="PASS"
     PASSED=$((PASSED + 1))
   else

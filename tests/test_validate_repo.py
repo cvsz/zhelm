@@ -132,6 +132,7 @@ class ShellSyntaxTests(unittest.TestCase):
             ["bash", "-n", str(probe_sh)],
             capture_output=True,
             text=True,
+            check=False,
         )
         import shutil
 

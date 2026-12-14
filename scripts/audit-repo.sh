@@ -18,7 +18,8 @@
 set -euo pipefail
 
 TARGET="${1:?Usage: $0 <owner/repo> [workdir]}"
-WORKDIR="${2:-/tmp/opencode/audit-$(echo "$TARGET" | tr '/' '_')}"
+AUDIT_DIR="${TMPDIR:-${TEMP:-/tmp}}/opencode/audit"
+WORKDIR="${2:-$AUDIT_DIR/$(echo "$TARGET" | tr '/' '_')}"
 REPORT_FILE="${WORKDIR}/audit-report.txt"
 
 mkdir -p "$WORKDIR"
@@ -40,11 +41,12 @@ OVERALL=0
 # Clone the repository (shallow) using gh CLI for auth
 # ------------------------------------------------------------------
 log "Cloning $TARGET ..."
+CLONE_ERR_LOG="$WORKDIR/clone-err.log"
 rm -rf "$WORKDIR"
 mkdir -p "$WORKDIR"
-if ! gh repo clone "$TARGET" "$WORKDIR" -- --depth=1 2>/tmp/opencode/clone-err.log; then
+if ! gh repo clone "$TARGET" "$WORKDIR" -- --depth=1 2>"$CLONE_ERR_LOG"; then
   fail "Could not clone $TARGET (gh repo clone failed)"
-  cat /tmp/opencode/clone-err.log | tee -a "$REPORT_FILE"
+  cat "$CLONE_ERR_LOG" | tee -a "$REPORT_FILE"
   exit 2
 fi
 cd "$WORKDIR"

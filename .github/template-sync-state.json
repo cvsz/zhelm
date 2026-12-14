@@ -1,0 +1,10 @@
+{
+  "source_ref": "8da30bd158cb2ffdb14c7fb75c1a5d8d49ecbe6c",
+  "synced_at": "2026-12-14T00:00:00Z",
+  "template": "cvsz/ztemplate",
+  "managed_files": [
+    "docs/ai/prompts/universal-autonomous-engineering.md",
+    "docs/ai/prompts/repository.md",
+    "docs/ai/playbooks/autonomous-repo-upgrade.md"
+  ]
+}
